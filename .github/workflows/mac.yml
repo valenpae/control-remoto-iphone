@@ -22,7 +22,7 @@ jobs:
         run: node tools/smoke-mac.js
         continue-on-error: true
 
-      - name: Empaquetar (universal: Intel + Apple Silicon)
+      - name: "Empaquetar (universal, Intel + Apple Silicon)"
         run: |
           node tools/build-mac.js --universal
           APP="$(ls -d dist/*darwin-universal/*.app | head -1)"
