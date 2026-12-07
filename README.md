@@ -60,3 +60,15 @@ npm run icons        # regenera íconos
 ```
 
 El flujo `.github/workflows/mac.yml` compila la app universal (Intel + Apple Silicon) en un Mac de GitHub, la firma localmente (ad hoc), arma `.zip` y `.dmg`, y corre las pruebas del motor de Mac.
+
+## Actualizaciones
+
+- La app busca sola una versión nueva al abrir (y cada 6 horas). Si hay una, aparece **Actualizar y reiniciar** en la ventana y en el menú de la barra.
+- Se descarga solo el contenido de la app (unos 100 KB), se verifica su huella SHA-256 y se aplica al reiniciar. Si la versión nueva falla al arrancar 3 veces seguidas, se descarta y se vuelve a la instalada.
+- Cambios que tocan el programa base (Electron) piden reinstalar con el `.dmg`; la app lo avisa.
+- Requiere que las versiones sean legibles desde GitHub sin iniciar sesión (repositorio público).
+
+### Publicar una versión nueva
+
+1. Subir `version` en `package.json`.
+2. `git tag vX.Y.Z` y `git push origin vX.Y.Z`: GitHub compila en un Mac, prueba el motor y publica `.dmg`, `.zip`, `update.zip` y `update.json`.
