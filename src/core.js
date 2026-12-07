@@ -78,6 +78,10 @@ class Remote extends EventEmitter {
     try {
       this.backend = new Backend({ kind: this.kind, dir: this.backendDir, log: (s) => this.log(s) });
       this.router = new InputRouter({ backend: this.backend, os: this.kind });
+      this.backend.on('ready', () => {
+        const mode = this.store.get('textMode');
+        if (this.kind === 'mac' && mode) this.backend.send('textmode ' + mode);
+      });
       this.backend.start();
       this.server = new RemoteServer({
         webDir: this.webDir,

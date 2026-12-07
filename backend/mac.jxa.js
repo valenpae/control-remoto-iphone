@@ -5,6 +5,7 @@
 ObjC.import('Foundation');
 ObjC.import('CoreGraphics');
 ObjC.import('AppKit');
+ObjC.import('stdlib');
 
 var KEYS = {
   a: 0, s: 1, d: 2, f: 3, h: 4, g: 5, z: 6, x: 7, c: 8, v: 9, b: 11, q: 12, w: 13, e: 14, r: 15, y: 16, t: 17,
@@ -26,7 +27,7 @@ var DRAG_T = { l: 6, r: 7, m: 27 };
 var held = null;          // botón apretado ('l', 'r', 'm') o null
 var lastDown = { t: 0, b: '', x: 0, y: 0, n: 0 };
 var clickN = 1;
-var textMode = 'cg';
+var textMode = 'smart'; // smart: ASCII directo, el resto pegando | cg | paste | se
 var bounds = null, boundsAt = 0;
 
 function out(s) {
@@ -138,16 +139,33 @@ function typeCG(s) {
 function typeSE(s) {
   Application('System Events').keystroke(s);
 }
+// Pega el texto con Cmd+V y devuelve el portapapeles anterior (si era texto).
+function typePaste(s) {
+  var pb = $.NSPasteboard.generalPasteboard;
+  var prev = pb.stringForType($.NSPasteboardTypeString);
+  var prevStr = prev ? ObjC.unwrap(prev) : null;
+  pb.clearContents();
+  pb.setStringForType($(s), $.NSPasteboardTypeString);
+  key('v', ['meta']);
+  $.NSThread.sleepForTimeInterval(0.3);
+  if (prevStr !== null) {
+    pb.clearContents();
+    pb.setStringForType($(prevStr), $.NSPasteboardTypeString);
+  }
+}
 function text(b64) {
   var data = $.NSData.alloc.initWithBase64EncodedStringOptions(b64, 0);
   var s = ObjC.unwrap($.NSString.alloc.initWithDataEncoding(data, $.NSUTF8StringEncoding));
   if (!s) return;
-  if (textMode === 'cg') {
-    try { typeCG(s); return; } catch (e) { err('texto directo falló (' + e + '); uso System Events'); textMode = 'se'; }
+  var ascii = /^[\x20-\x7e]*$/.test(s);
+  try {
+    if (textMode === 'se') typeSE(s);
+    else if (textMode === 'paste' || (textMode === 'smart' && !ascii)) typePaste(s);
+    else typeCG(s);
+  } catch (e) {
+    err('texto (' + textMode + ') falló: ' + e);
   }
-  typeSE(s);
 }
-
 function handle(line) {
   var p = line.split(' ');
   switch (p[0]) {
@@ -158,7 +176,7 @@ function handle(line) {
     case 'k': key(p[1], p[2] === '-' ? [] : p[2].split(',')); break;
     case 't': text(p[1]); break;
     case 'media': media(p[1]); break;
-    case 'textmode': textMode = p[1] === 'se' ? 'se' : 'cg'; out('textmode ' + textMode); break;
+    case 'textmode': textMode = ['cg', 'paste', 'se', 'smart'].indexOf(p[1]) >= 0 ? p[1] : 'smart'; out('textmode ' + textMode); break;
     case 'pos': var q = curPos(); out('pos ' + q.x.toFixed(1) + ' ' + q.y.toFixed(1)); break;
     case 'ping': out('pong'); break;
     case 'quit': $.exit(0); break;

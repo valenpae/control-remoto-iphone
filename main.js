@@ -194,11 +194,21 @@ async function runSelfTest() {
     await new Promise((r) => setTimeout(r, 700));
     return win.webContents.executeJavaScript('window.__readTypeTest()');
   };
-  let got = await tryMode('cg');
-  if (got !== sample && isMac) got = await tryMode('se');
+  // En Mac se prueban varios métodos de escritura y se recuerda el primero que funcione.
+  const modes = isMac ? ['smart', 'paste', 'se', 'cg'] : ['default'];
+  let got = '';
+  let used = '';
+  const attempts = [];
+  for (const mode of modes) {
+    got = await tryMode(mode);
+    attempts.push(`${mode}: “${got}”`);
+    used = mode;
+    if (got === sample) break;
+  }
+  if (isMac && got === sample) { b.send('textmode ' + used); store.set('textMode', used); }
   if (got === sample) out.push('✓ El teclado escribe (incluye tildes y ñ).');
   else out.push(`✗ El teclado no escribió bien (llegó: “${got}”).`);
-  return { ok: got === sample, steps: out };
+  if (process.env.CR_TEST_DIR) out.push('· intentos → ' + attempts.join(' | '));  return { ok: got === sample, steps: out };
 }
 
 app.whenReady().then(async () => {
