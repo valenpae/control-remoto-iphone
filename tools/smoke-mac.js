@@ -33,7 +33,7 @@ const check = (name, ok, extra) => { console.log((ok ? 'OK   ' : 'FALLA') + ' ' 
   for (const cmd of ['d l', 'u l', 's 0 10', 's 3 0', 'k a -', 'k c meta', 'k left shift,alt', 'k enter -', 'k f5 -', 'k = ctrl', 'k ; -']) { send(cmd); await sleep(80); }
   send('t ' + Buffer.from('Hola áéñ ¿? €').toString('base64')); await sleep(800);
   const txt = 't ' + Buffer.from('Hola áéñ ¿? €').toString('base64');
-  for (const mode of ['paste', 'se', 'smart']) { send('textmode ' + mode); await sleep(300); send(txt); await sleep(900); }
+  for (const mode of ['paste', 'ns', 'se', 'smart']) { send('textmode ' + mode); await sleep(300); send(txt); await sleep(900); }
   send('textmode cg'); await sleep(300);
   await sleep(500);
   check('Ninguna orden dio error', err.length === n0, JSON.stringify(err.slice(n0)));

@@ -195,16 +195,20 @@ async function runSelfTest() {
     return win.webContents.executeJavaScript('window.__readTypeTest()');
   };
   // En Mac se prueban varios métodos de escritura y se recuerda el primero que funcione.
-  const modes = isMac ? ['smart', 'paste', 'se', 'cg'] : ['default'];
+  const lab = !!process.env.CR_TEST_DIR; // en pruebas se prueban todos los métodos y se anota cada resultado
+  const modes = isMac ? ['ns', 'smart', 'paste', 'se'].concat(lab ? ['cg'] : []) : ['default'];
   let got = '';
   let used = '';
+  let first = null;
   const attempts = [];
   for (const mode of modes) {
     got = await tryMode(mode);
     attempts.push(`${mode}: “${got}”`);
+    if (got === sample && !first) first = mode;
+    if (got === sample && !lab) break;
     used = mode;
-    if (got === sample) break;
   }
+  if (first) { used = first; got = sample; }
   if (isMac && got === sample) { b.send('textmode ' + used); store.set('textMode', used); }
   if (got === sample) out.push('✓ El teclado escribe (incluye tildes y ñ).');
   else out.push(`✗ El teclado no escribió bien (llegó: “${got}”).`);

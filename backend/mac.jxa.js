@@ -27,7 +27,7 @@ var DRAG_T = { l: 6, r: 7, m: 27 };
 var held = null;          // botón apretado ('l', 'r', 'm') o null
 var lastDown = { t: 0, b: '', x: 0, y: 0, n: 0 };
 var clickN = 1;
-var textMode = 'smart'; // smart: ASCII directo, el resto pegando | cg | paste | se
+var textMode = 'smart'; // smart: letras con teclas y el resto pegando | ns | paste | se | cg
 var bounds = null, boundsAt = 0;
 
 function out(s) {
@@ -144,24 +144,53 @@ function typePaste(s) {
   var pb = $.NSPasteboard.generalPasteboard;
   var prev = pb.stringForType($.NSPasteboardTypeString);
   var prevStr = prev ? ObjC.unwrap(prev) : null;
-  pb.clearContents();
+  pb.clearContents; // en JXA los métodos sin argumentos se ejecutan al nombrarlos
   pb.setStringForType($(s), $.NSPasteboardTypeString);
   key('v', ['meta']);
   $.NSThread.sleepForTimeInterval(0.3);
   if (prevStr !== null) {
-    pb.clearContents();
+    pb.clearContents; // en JXA los métodos sin argumentos se ejecutan al nombrarlos
     pb.setStringForType($(prevStr), $.NSPasteboardTypeString);
   }
+}
+// Teclea con eventos de AppKit que llevan el carácter ya armado (no depende de la distribución del teclado).
+function typeNS(s) {
+  var chars = Array.from(s);
+  for (var i = 0; i < chars.length; i++) {
+    var ch = chars[i];
+    for (var d = 0; d < 2; d++) {
+      var ev = $.NSEvent.keyEventWithTypeLocationModifierFlagsTimestampWindowNumberContextCharactersCharactersIgnoringModifiersIsARepeatKeyCode(
+        d === 0 ? 10 : 11, { x: 0, y: 0 }, 0, 0, 0, null, ch, ch, false, 0);
+      $.CGEventPost(0, ev.CGEvent);
+    }
+  }
+}
+// Letras, números y espacio con teclas reales; lo demás (tildes, símbolos, ñ, €) pegando.
+function typeSmart(s) {
+  var chars = Array.from(s);
+  var run = '';
+  for (var i = 0; i < chars.length; i++) {
+    var ch = chars[i];
+    var simple = /^[a-zA-Z0-9 ]$/.test(ch);
+    if (simple) {
+      if (run) { typePaste(run); run = ''; }
+      if (ch === ' ') key('space', []);
+      else if (/[A-Z]/.test(ch)) key(ch.toLowerCase(), ['shift']);
+      else key(ch, []);
+    } else run += ch;
+  }
+  if (run) typePaste(run);
 }
 function text(b64) {
   var data = $.NSData.alloc.initWithBase64EncodedStringOptions(b64, 0);
   var s = ObjC.unwrap($.NSString.alloc.initWithDataEncoding(data, $.NSUTF8StringEncoding));
   if (!s) return;
-  var ascii = /^[\x20-\x7e]*$/.test(s);
   try {
     if (textMode === 'se') typeSE(s);
-    else if (textMode === 'paste' || (textMode === 'smart' && !ascii)) typePaste(s);
-    else typeCG(s);
+    else if (textMode === 'paste') typePaste(s);
+    else if (textMode === 'ns') typeNS(s);
+    else if (textMode === 'cg') typeCG(s);
+    else typeSmart(s);
   } catch (e) {
     err('texto (' + textMode + ') falló: ' + e);
   }
@@ -176,7 +205,7 @@ function handle(line) {
     case 'k': key(p[1], p[2] === '-' ? [] : p[2].split(',')); break;
     case 't': text(p[1]); break;
     case 'media': media(p[1]); break;
-    case 'textmode': textMode = ['cg', 'paste', 'se', 'smart'].indexOf(p[1]) >= 0 ? p[1] : 'smart'; out('textmode ' + textMode); break;
+    case 'textmode': textMode = ['cg', 'paste', 'se', 'smart', 'ns'].indexOf(p[1]) >= 0 ? p[1] : 'smart'; out('textmode ' + textMode); break;
     case 'pos': var q = curPos(); out('pos ' + q.x.toFixed(1) + ' ' + q.y.toFixed(1)); break;
     case 'ping': out('pong'); break;
     case 'quit': $.exit(0); break;
