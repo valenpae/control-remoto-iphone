@@ -139,7 +139,7 @@
       acc.sx = acc.sy = 0;
     }
   }
-  const schedule = () => { if (!raf) raf = requestAnimationFrame(flush); };
+  const schedule = () => flush(); // sin esperar al próximo cuadro: menos latencia
 
   function movePointer(dx, dy, dt) {
     let g = S.speed;

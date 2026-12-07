@@ -8,6 +8,7 @@
 const { spawn } = require('child_process');
 const { EventEmitter } = require('events');
 const path = require('path');
+const fs = require('fs');
 
 class Backend extends EventEmitter {
   constructor({ kind, dir, log }) {
@@ -31,8 +32,17 @@ class Backend extends EventEmitter {
     let cmd;
     let args;
     if (this.kind === 'mac') {
-      cmd = '/usr/bin/osascript';
-      args = ['-l', 'JavaScript', path.join(this.dir, 'mac.jxa.js')];
+      const native = path.join(this.dir, 'rcinput');
+      if (fs.existsSync(native)) {
+        try { fs.chmodSync(native, 0o755); } catch { /* ya tiene permisos */ }
+        cmd = native;
+        args = [];
+        this.engine = 'nativo';
+      } else {
+        cmd = '/usr/bin/osascript';
+        args = ['-l', 'JavaScript', path.join(this.dir, 'mac.jxa.js')];
+        this.engine = 'jxa';
+      }
     } else {
       cmd = 'powershell.exe';
       args = ['-NoLogo', '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', path.join(this.dir, 'win.ps1')];

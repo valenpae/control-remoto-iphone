@@ -126,6 +126,7 @@ class RemoteServer extends EventEmitter {
   }
 
   onConnection(ws, req) {
+    try { req.socket.setNoDelay(true); } catch { /* nada */ }
     if (this.client) this.client.ws.close(4000, 'reemplazado');
     ws.isAlive = true;
     ws.on('pong', () => { ws.isAlive = true; });

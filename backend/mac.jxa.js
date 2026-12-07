@@ -105,6 +105,8 @@ function key(name, mods) {
   if (code === undefined) throw new Error('tecla desconocida ' + name);
   var flags = 0;
   for (var i = 0; i < mods.length; i++) if (FLAGS[mods[i]]) flags |= FLAGS[mods[i]];
+  if (name === 'left' || name === 'right' || name === 'up' || name === 'down') flags |= 0x800000 | 0x200000;
+  else if (name === 'home' || name === 'end' || name === 'pageup' || name === 'pagedown' || name === 'delete') flags |= 0x800000;
   var d = $.CGEventCreateKeyboardEvent(null, code, true);
   $.CGEventSetFlags(d, flags);
   post(d);

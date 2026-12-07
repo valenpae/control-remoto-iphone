@@ -49,3 +49,10 @@ details[open] summary { margin-bottom: 8px; }
 .log pre { margin: 0; max-height: 150px; overflow: auto; white-space: pre-wrap; color: var(--muted); }
 .foot { margin: 0; text-align: center; color: var(--muted); font-size: 12.5px; }
 [hidden] { display: none !important; }
+
+.upd.available { outline: 1px solid var(--accent); }
+.updrow { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.updtext { display: flex; flex-direction: column; min-width: 0; }
+.updtext small { color: var(--muted); font-size: 12.5px; }
+.upd.available .updtext small { color: var(--accent); }
+.btn:disabled { opacity: .5; cursor: default; }

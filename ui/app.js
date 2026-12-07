@@ -21,6 +21,20 @@
       $('more').hidden = !hasAlt;
       $('linkAlt').value = s.links.alt || '';
     }
+    const u = s.update || { status: 'off' };
+    $('updCard').hidden = u.status === 'off';
+    $('updCard').classList.toggle('available', u.status === 'available');
+    $('verText').textContent = 'Versión ' + (s.version || '');
+    const msgs = {
+      idle: 'Se busca sola al abrir', checking: 'Buscando…', uptodate: 'Estás al día',
+      available: 'Hay una versión nueva: ' + (u.latest || ''), downloading: 'Descargando…', ready: 'Lista, reiniciando…',
+      error: u.message || 'No se pudo buscar', 'needs-install': u.message || '',
+    };
+    $('updMsg').textContent = msgs[u.status] || '';
+    const btn = $('btnUpd');
+    btn.disabled = ['checking', 'downloading', 'ready'].includes(u.status);
+    btn.classList.toggle('primary', u.status === 'available');
+    btn.textContent = u.status === 'available' ? 'Actualizar y reiniciar' : u.status === 'error' ? 'Reintentar' : 'Buscar actualizaciones';
     $('login').checked = !!s.login;
     $('log').textContent = (s.logs || []).join('\n');
     $('foot').textContent = s.isMac
@@ -46,6 +60,10 @@
   $('btnRegen').addEventListener('click', async () => {
     if (!confirm('Se genera un enlace nuevo y el que ya guardaste en el iPhone deja de funcionar. ¿Seguir?')) return;
     render(await window.api.regen());
+  });
+  $('btnUpd').addEventListener('click', async () => {
+    if (last && last.update && last.update.status === 'available') render(await window.api.updateInstall());
+    else render(await window.api.updateCheck());
   });
   $('btnAccess').addEventListener('click', () => window.api.access());
   $('login').addEventListener('change', (e) => window.api.login(e.target.checked));

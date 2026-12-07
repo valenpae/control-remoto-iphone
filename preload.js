@@ -10,5 +10,7 @@ contextBridge.exposeInMainWorld('api', {
   access: () => ipcRenderer.invoke('access'),
   selftest: () => ipcRenderer.invoke('selftest'),
   hide: () => ipcRenderer.invoke('hide'),
+  updateCheck: () => ipcRenderer.invoke('update-check'),
+  updateInstall: () => ipcRenderer.invoke('update-install'),
   onState: (fn) => ipcRenderer.on('state', (_e, s) => fn(s)),
 });
