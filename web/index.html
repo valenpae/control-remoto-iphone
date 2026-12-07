@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Control">
+<meta name="theme-color" content="#0d1015">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="stylesheet" href="/style.css">
+<title>Control Remoto</title>
+</head>
+<body>
+<div id="app">
+
+  <header id="top">
+    <button id="status" class="chip" type="button" aria-live="polite">
+      <i class="dot"></i><span id="statusText">Conectando…</span>
+    </button>
+    <span class="spacer"></span>
+    <button id="btnMedia" class="icon" type="button" aria-label="Multimedia" aria-pressed="false">
+      <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+    </button>
+    <button id="btnKb" class="icon" type="button" aria-label="Teclado" aria-pressed="false">
+      <svg viewBox="0 0 24 24"><path d="M20 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zM5 8h2v2H5zm0 3.5h2v2H5zM8 8h2v2H8zm0 3.5h2v2H8zM11 8h2v2h-2zm0 3.5h2v2h-2zM14 8h2v2h-2zm0 3.5h2v2h-2zM17 8h2v2h-2zm0 3.5h2v2h-2zM7 15h10v2H7z"/></svg>
+    </button>
+    <button id="btnSet" class="icon" type="button" aria-label="Ajustes">
+      <svg viewBox="0 0 24 24"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6a.5.5 0 0 0 .1-.6l-1.9-3.3a.5.5 0 0 0-.6-.2l-2.4 1a7 7 0 0 0-1.7-1l-.4-2.5a.5.5 0 0 0-.5-.4h-3.8a.5.5 0 0 0-.5.4l-.4 2.5a7 7 0 0 0-1.7 1l-2.4-1a.5.5 0 0 0-.6.2L2.5 8.8a.5.5 0 0 0 .1.6L4.6 11a7.5 7.5 0 0 0 0 2l-2 1.6a.5.5 0 0 0-.1.6l1.9 3.3c.1.2.4.3.6.2l2.4-1c.5.4 1.1.7 1.7 1l.4 2.5c0 .2.2.4.5.4h3.8c.3 0 .5-.2.5-.4l.4-2.5c.6-.3 1.2-.6 1.7-1l2.4 1c.2.1.5 0 .6-.2l1.9-3.3a.5.5 0 0 0-.1-.6zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg>
+    </button>
+  </header>
+
+  <section id="media" hidden>
+    <div class="row" id="mediaMain">
+      <button class="mbtn" data-media="prev" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
+      <button class="mbtn big" data-media="playpause" aria-label="Reproducir o pausar"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+      <button class="mbtn" data-media="next" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg></button>
+      <button class="mbtn" data-media="voldown" aria-label="Bajar volumen"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+      <button class="mbtn" data-media="volup" aria-label="Subir volumen"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button>
+      <button class="mbtn" data-media="mute" aria-label="Silenciar"><svg viewBox="0 0 24 24"><path d="M16.5 12A4.5 4.5 0 0 0 14 8v2.2l2.5 2.5v-.7zM19 12a7 7 0 0 1-.9 3.4l1.5 1.5A9 9 0 0 0 21 12a9 9 0 0 0-7-8.8v2.1a7 7 0 0 1 5 6.7zM4.3 3 3 4.3 7.7 9H3v6h4l5 5v-6.7l4.3 4.3a8 8 0 0 1-2.3 1.2v2.1a10 10 0 0 0 3.7-1.9l2 2 1.3-1.3L4.3 3zM12 4 9.9 6.1 12 8.2z"/></svg></button>
+    </div>
+    <div class="chips" id="chips">
+      <button class="pill" data-key="left">« 10 s</button>
+      <button class="pill" data-key="right">10 s »</button>
+      <button class="pill" data-key="f">Pantalla completa</button>
+      <span class="sep"></span>
+      <button class="pill" data-key="c">CC</button>
+      <button class="pill" data-key="s">Subtítulos</button>
+      <button class="pill" data-key="a">Audio</button>
+      <button class="pill" data-key="-">Tamaño −</button>
+      <button class="pill" data-key="=">Tamaño +</button>
+      <button class="pill" data-key="g">Retraso −</button>
+      <button class="pill" data-key="h">Retraso +</button>
+      <button class="pill" data-key="n" data-mods="shift">Siguiente</button>
+      <button class="pill" data-key="i">Info</button>
+    </div>
+  </section>
+
+  <main id="pad" aria-label="Superficie táctil">
+    <div id="hint">
+      <p class="h1">Deslizá para mover el mouse</p>
+      <p>Tocá = clic · Dos dedos = scroll o clic derecho · Tocá y arrastrá enseguida = arrastrar · Tres dedos = gestos</p>
+    </div>
+    <div id="flash" aria-hidden="true"></div>
+    <div id="banner" hidden>
+      <span>Para verla a pantalla completa: <b>Compartir</b> → <b>Agregar a inicio</b></span>
+      <button id="bannerX" type="button" aria-label="Cerrar aviso">✕</button>
+    </div>
+  </main>
+
+  <section id="keys" hidden>
+    <button class="key" data-key="escape">Esc</button>
+    <button class="key" data-key="tab">Tab</button>
+    <button class="key mod" data-mod="meta" id="modMeta">⌘</button>
+    <button class="key mod" data-mod="ctrl">Ctrl</button>
+    <button class="key mod" data-mod="alt" id="modAlt">⌥</button>
+    <button class="key mod" data-mod="shift">⇧</button>
+    <button class="key rep" data-key="left">←</button>
+    <button class="key rep" data-key="up">↑</button>
+    <button class="key rep" data-key="down">↓</button>
+    <button class="key rep" data-key="right">→</button>
+  </section>
+
+  <footer id="clicks">
+    <button id="clickL" class="cbtn" type="button">Clic</button>
+    <button id="clickR" class="cbtn" type="button">Clic derecho</button>
+  </footer>
+
+  <div id="scrim" hidden></div>
+  <section id="sheet" hidden aria-label="Ajustes">
+    <div class="grab"></div>
+    <h2>Ajustes</h2>
+    <label class="field"><span>Velocidad del puntero <b id="vSpeed"></b></span><input id="sSpeed" type="range" min="0.6" max="4" step="0.1"></label>
+    <label class="field"><span>Velocidad del scroll <b id="vScroll"></b></span><input id="sScroll" type="range" min="0.3" max="3" step="0.1"></label>
+    <label class="sw"><span>Aceleración <small>El puntero corre más si deslizás rápido</small></span><input id="cAccel" type="checkbox"><i></i></label>
+    <label class="sw"><span>Scroll natural <small>El contenido sigue a tus dedos, como en el trackpad</small></span><input id="cNatural" type="checkbox"><i></i></label>
+    <label class="sw"><span>Tocar para hacer clic</span><input id="cTap" type="checkbox"><i></i></label>
+    <label class="sw"><span>Mostrar botones de clic</span><input id="cButtons" type="checkbox"><i></i></label>
+    <label class="sw"><span>Mantener la pantalla encendida</span><input id="cWake" type="checkbox"><i></i></label>
+    <p id="about" class="about"></p>
+    <button id="sheetClose" class="done" type="button">Listo</button>
+  </section>
+
+  <textarea id="kb" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Entrada de teclado"></textarea>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>

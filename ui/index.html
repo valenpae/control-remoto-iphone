@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'">
+<link rel="stylesheet" href="style.css">
+<title>Control Remoto iPhone</title>
+</head>
+<body>
+<main>
+  <section class="card power" id="power">
+    <div class="power-text">
+      <h1>Control remoto</h1>
+      <p id="subtitle">Cargando…</p>
+    </div>
+    <label class="switch" aria-label="Encender o apagar el control remoto">
+      <input type="checkbox" id="toggle" role="switch">
+      <span class="track"><span class="thumb"></span></span>
+    </label>
+  </section>
+
+  <section class="card warn" id="access" hidden>
+    <p><b>Falta un permiso.</b> Para mover el mouse y escribir, macOS necesita que actives esta app en <b>Accesibilidad</b>.</p>
+    <button id="btnAccess" class="btn primary" type="button">Abrir ajustes de Accesibilidad</button>
+  </section>
+
+  <section class="card" id="linkCard" hidden>
+    <p class="step">En el iPhone, abrí la cámara y apuntá al código:</p>
+    <img id="qr" alt="Código QR con el enlace para el iPhone" width="190" height="190">
+    <div class="linkrow">
+      <input id="link" type="text" readonly aria-label="Enlace para el iPhone">
+      <button id="btnCopy" class="btn" type="button">Copiar</button>
+    </div>
+    <p class="hint">Después, en Safari: <b>Compartir → Agregar a inicio</b> y queda como una app.</p>
+    <details id="more">
+      <summary>¿No abre?</summary>
+      <p class="hint">Probá con este otro enlace (usa la dirección numérica):</p>
+      <div class="linkrow">
+        <input id="linkAlt" type="text" readonly aria-label="Enlace alternativo">
+        <button id="btnCopyAlt" class="btn" type="button">Copiar</button>
+      </div>
+    </details>
+  </section>
+
+  <section class="card" id="optCard">
+    <label class="opt">
+      <input type="checkbox" id="login">
+      <span>Abrir al iniciar sesión <small id="loginHint">Queda lista sin que tengas que abrirla</small></span>
+    </label>
+    <div class="btnrow">
+      <button id="btnTest" class="btn" type="button">Probar</button>
+      <button id="btnRegen" class="btn" type="button">Enlace nuevo</button>
+    </div>
+    <ul id="testOut" class="testout" hidden></ul>
+    <input id="typeTest" class="typetest" type="text" tabindex="-1" aria-hidden="true">
+  </section>
+
+  <details class="log">
+    <summary>Registro</summary>
+    <pre id="log"></pre>
+  </details>
+
+  <p class="foot" id="foot">Cerrar la ventana no apaga el control: sigue activo en segundo plano.</p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
