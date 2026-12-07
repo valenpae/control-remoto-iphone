@@ -243,7 +243,7 @@ static void typeSmart(NSString *s) {
   if (run.length) typePaste(run);
 }
 
-static void typeText(NSString *b64) {
+static void typeTextB64(NSString *b64) {
   NSData *d = [[NSData alloc] initWithBase64EncodedString:b64 options:0];
   if (!d) return;
   NSString *s = [[NSString alloc] initWithData:d encoding:NSUTF8StringEncoding];
@@ -288,7 +288,7 @@ static void handle(NSString *line) {
     NSArray *mods = (p.count > 2 && ![p[2] isEqualToString:@"-"]) ? [p[2] componentsSeparatedByString:@","] : @[];
     pressKey(p[1], mods);
   } else if ([cmd isEqualToString:@"t"] && p.count >= 2) {
-    typeText(p[1]);
+    typeTextB64(p[1]);
   } else if ([cmd isEqualToString:@"media"] && p.count >= 2) {
     mediaKey(p[1]);
   } else if ([cmd isEqualToString:@"textmode"] && p.count >= 2) {
