@@ -1,7 +1,7 @@
 {
   "name": "control-remoto-iphone",
   "productName": "Control Remoto iPhone",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Usa el iPhone (o cualquier celular) como touchpad, teclado y control multimedia de esta computadora por WiFi.",
   "main": "main.js",
   "private": true,

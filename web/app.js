@@ -24,7 +24,7 @@
     chip.classList.toggle('bad', s === 'closed' && retries >= 3);
     let txt = 'Conectando…';
     if (s === 'open') txt = host.name ? `Conectado a ${host.name}` : 'Conectado';
-    else if (s === 'closed') txt = retries >= 3 ? 'Sin conexión · tocá para reintentar' : 'Reconectando…';
+    else if (s === 'closed') txt = retries >= 3 ? 'Sin conexión · reintentar' : 'Reconectando…';
     $('statusText').textContent = txt;
     $('pad').classList.toggle('active', s === 'open');
   };
@@ -274,7 +274,7 @@
   // Evita el zoom/gesto del sistema sobre la superficie.
   for (const ev of ['gesturestart', 'gesturechange', 'gestureend']) pad.addEventListener(ev, (e) => e.preventDefault());
   document.addEventListener('touchmove', (e) => {
-    if (!e.target.closest('#sheet') && !e.target.closest('.chips')) e.preventDefault();
+    if (!e.target.closest('#sheet')) e.preventDefault();
   }, { passive: false });
 
   function releaseAll() {

@@ -28,38 +28,44 @@ body { position: fixed; inset: 0; overflow: hidden; }
 }
 button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; }
 
-/* Barra superior */
-#top { display: flex; align-items: center; gap: 6px; flex: none; }
-.spacer { flex: 1; }
+/* Barra de acciones (abajo, al alcance del pulgar) */
+#dock { flex: none; display: flex; align-items: center; gap: 6px; padding: 6px; border-radius: 30px; background: var(--surface); border: 1px solid var(--line); }
 .chip {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px;
-  border-radius: 22px; background: var(--surface); font-size: 15px; max-width: 58vw;
+  display: inline-flex; align-items: center; gap: 10px; flex: 1; min-width: 0; min-height: 48px; padding: 0 14px;
+  border-radius: 24px; font-size: 15px; font-weight: 600; text-align: left;
 }
 .chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--warn); flex: none; }
-.chip.ok .dot { background: var(--ok); }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--warn); flex: none; box-shadow: 0 0 0 0 transparent; }
+.chip.ok .dot { background: var(--ok); animation: pulse 2.4s infinite; }
 .chip.bad .dot { background: var(--bad); }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(61,220,132,.55); } 70%, 100% { box-shadow: 0 0 0 8px rgba(61,220,132,0); } }
 .icon {
-  width: 44px; height: 44px; border-radius: 22px; background: var(--surface);
-  display: grid; place-items: center;
+  flex: none; width: 48px; height: 48px; border-radius: 24px; background: var(--surface2); border: 1px solid var(--line);
+  display: grid; place-items: center; font-size: 22px; line-height: 1;
+  transition: transform .12s, background .15s;
 }
-.icon svg { width: 24px; height: 24px; fill: var(--text); }
-.icon[aria-pressed="true"] { background: var(--accent-soft); }
-.icon[aria-pressed="true"] svg { fill: var(--accent); }
+.icon[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
 
-/* Multimedia */
-#media { flex: none; background: var(--surface); border-radius: 18px; padding: 8px; display: flex; flex-direction: column; gap: 8px; }
+/* Multimedia + atajos de Stremio */
+#media { flex: none; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 8px; display: flex; flex-direction: column; gap: 6px; animation: rise .18s ease-out; }
+@keyframes rise { from { transform: translateY(12px); opacity: 0; } to { transform: none; opacity: 1; } }
 #media[hidden], #keys[hidden], #sheet[hidden], #scrim[hidden], #banner[hidden] { display: none; }
-.row { display: flex; gap: 6px; }
-.mbtn { flex: 1; min-height: 48px; border-radius: 14px; background: var(--surface2); display: grid; place-items: center; }
-.mbtn.big { flex: 1.4; background: var(--accent-soft); }
-.mbtn svg { width: 26px; height: 26px; fill: var(--text); }
-.mbtn.big svg { fill: var(--accent); }
-.mbtn:active, .pill:active, .key:active { filter: brightness(1.5); }
-.chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding-bottom: 2px; }
-.chips::-webkit-scrollbar { display: none; }
-.pill { flex: none; min-height: 40px; padding: 0 14px; border-radius: 20px; background: var(--surface2); font-size: 14px; white-space: nowrap; }
-.sep { flex: none; width: 1px; background: var(--line); margin: 6px 2px; }
+.grid { display: grid; gap: 6px; }
+.grid.transport { grid-template-columns: 1fr 1.5fr 1fr 1fr 1fr 1fr; }
+.grid.quick { grid-template-columns: repeat(5, 1fr); }
+.tile {
+  min-height: 56px; border-radius: 16px; background: var(--surface2); border: 1px solid var(--line);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  transition: transform .12s, background .15s;
+}
+.tile em { font-style: normal; font-size: 21px; line-height: 1; }
+.tile small { font-size: 10px; color: var(--muted); white-space: nowrap; }
+.transport .tile { min-height: 62px; }
+.tile.big { background: var(--accent-soft); border-color: var(--accent); }
+.tile.big em { font-size: 26px; }
+.tile.big small { color: var(--text); }
+.tile:active, .icon:active, .cbtn:active, .key:active { transform: scale(.93); }
+.tile:active { background: var(--accent-soft); }
 
 /* Superficie táctil */
 #pad {
@@ -70,7 +76,8 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 #pad.active { border-color: var(--accent); }
 #hint { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; padding: 24px; pointer-events: none; color: var(--muted); font-size: 14px; transition: opacity .4s; }
 #hint .h1 { font-size: 17px; color: var(--text); margin: 0 0 6px; }
-#hint p { margin: 0; max-width: 300px; }
+#hint p { margin: 0; }
+#hint ul { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 6px; text-align: left; }
 #hint.gone { opacity: 0; }
 #flash {
   position: absolute; left: 50%; top: 14px; transform: translateX(-50%); pointer-events: none;
@@ -88,13 +95,13 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 
 /* Teclas especiales */
 #keys { flex: none; display: flex; gap: 5px; }
-.key { flex: 1; min-height: 44px; border-radius: 12px; background: var(--surface); font-size: 15px; display: grid; place-items: center; }
+.key { flex: 1; min-height: 46px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); font-size: 15px; display: grid; place-items: center; transition: transform .12s, background .15s; }
 .key.mod.on { background: var(--accent); color: #fff; }
 
 /* Botones de clic */
 #clicks { flex: none; display: flex; gap: 8px; }
 #clicks.off { display: none; }
-.cbtn { flex: 1; min-height: 56px; border-radius: 16px; background: var(--surface); font-size: 16px; touch-action: none; }
+.cbtn { flex: 1; min-height: 58px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); font-size: 16px; font-weight: 600; touch-action: none; transition: transform .12s, background .15s; }
 .cbtn.down { background: var(--accent); color: #fff; }
 
 /* Ajustes */
@@ -126,5 +133,5 @@ input[type=range] { width: 100%; height: 32px; accent-color: var(--accent); }
 
 @media (orientation: landscape) and (max-height: 500px) {
   #app { gap: 6px; }
-  #hint p:not(.h1) { display: none; }
+  #hint ul { display: none; }
 }
