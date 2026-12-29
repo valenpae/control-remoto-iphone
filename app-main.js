@@ -340,6 +340,7 @@ app.on('before-quit', (e) => {
 });
 // Apagar, reiniciar o cerrar la sesión de la Mac sí la cierra (si no, frenaría el apagado).
 app.whenReady().then(() => {
+  process.on('SIGTERM', quitForReal); // acá y no antes: Electron instala el suyo al arrancar
   let undo = null;
   powerMonitor.on('shutdown', () => {
     quitting = true;
@@ -347,7 +348,6 @@ app.whenReady().then(() => {
     undo = setTimeout(() => { quitting = false; }, 120000); // por si se cancela el apagado
   });
 });
-process.on('SIGTERM', quitForReal);
 app.on('will-quit', () => { remote?.stop(true); });
 // Aunque no queden ventanas, la app sigue viva (es el comportamiento buscado).
 app.on('window-all-closed', () => {});

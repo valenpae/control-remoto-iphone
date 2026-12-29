@@ -73,3 +73,7 @@ El flujo `.github/workflows/mac.yml` compila la app universal (Intel + Apple Sil
 
 1. Subir `version` en `package.json`.
 2. `git tag vX.Y.Z` y `git push origin vX.Y.Z`: GitHub compila en un Mac, prueba el motor y publica `.dmg`, `.zip`, `update.zip` y `update.json`.
+
+## Íconos
+
+[Lucide](https://lucide.dev), licencia ISC (`assets/lucide-LICENSE.txt`). Van incrustados en `web/index.html` y `ui/index.html`.

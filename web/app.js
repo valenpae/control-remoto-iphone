@@ -402,8 +402,9 @@
 
   function applyHost() {
     const mac = host.os === 'mac';
-    $('modMeta').textContent = mac ? '⌘' : '⊞';
-    $('modAlt').textContent = mac ? '⌥' : 'Alt';
+    $('modMeta').querySelector('use').setAttribute('href', mac ? '#i-command' : '#i-grid-2x2');
+    $('modMeta').setAttribute('aria-label', mac ? 'Comando' : 'Windows');
+    if (!mac) $('modAlt').textContent = 'Alt';
     $('about').textContent = `Controlando: ${host.name || 'esta computadora'} (${mac ? 'Mac' : 'Windows'}).`;
   }
 

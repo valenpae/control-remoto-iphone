@@ -86,7 +86,9 @@
     const res = await window.api.selftest();
     for (const line of res.steps) {
       const li = document.createElement('li');
-      li.textContent = line;
+      const icon = line.startsWith('✓') ? 'check' : line.startsWith('✗') ? 'x' : '';
+      if (icon) li.innerHTML = `<svg class="i" aria-hidden="true"><use href="#i-${icon}"/></svg> `;
+      li.append(icon ? line.slice(1).trim() : line);
       li.className = line.startsWith('✓') ? 'ok' : line.startsWith('✗') ? 'bad' : '';
       out.appendChild(li);
     }

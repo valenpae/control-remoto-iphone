@@ -14,90 +14,138 @@
 <title>Control Remoto</title>
 </head>
 <body>
+<!-- Íconos: Lucide (lucide.dev), licencia ISC -->
+<svg hidden xmlns="http://www.w3.org/2000/svg">
+<symbol id="i-move" viewBox="0 0 24 24"><path d="M12 2v20" /><path d="m15 19-3 3-3-3" /><path d="m19 9 3 3-3 3" /><path d="M2 12h20" /><path d="m5 9-3 3 3 3" /><path d="m9 5 3-3 3 3" /></symbol>
+<symbol id="i-pointer" viewBox="0 0 24 24"><path d="M22 14a8 8 0 0 1-8 8" /><path d="M18 11v-1a2 2 0 0 0-2-2 2 2 0 0 0-2 2" /><path d="M14 10V9a2 2 0 0 0-2-2 2 2 0 0 0-2 2v1" /><path d="M10 9.5V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v10" /><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" /></symbol>
+<symbol id="i-chevrons-up-down" viewBox="0 0 24 24"><path d="m7 15 5 5 5-5" /><path d="m7 9 5-5 5 5" /></symbol>
+<symbol id="i-grab" viewBox="0 0 24 24"><path d="M18 11.5V9a2 2 0 0 0-2-2 2 2 0 0 0-2 2v1.4" /><path d="M14 10V8a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2" /><path d="M10 9.9V9a2 2 0 0 0-2-2 2 2 0 0 0-2 2v5" /><path d="M6 14a2 2 0 0 0-2-2 2 2 0 0 0-2 2" /><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8 2 2 0 1 1 4 0" /></symbol>
+<symbol id="i-hand" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2" /><path d="M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2" /><path d="M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8" /><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" /></symbol>
+<symbol id="i-zoom-in" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" /><line x1="21" x2="16.65" y1="21" y2="16.65" /><line x1="11" x2="11" y1="8" y2="14" /><line x1="8" x2="14" y1="11" y2="11" /></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M12 2v13" /><path d="m16 6-4-4-4 4" /><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" /></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></symbol>
+<symbol id="i-rewind" viewBox="0 0 24 24"><path d="M12 6a2 2 0 0 0-3.414-1.414l-6 6a2 2 0 0 0 0 2.828l6 6A2 2 0 0 0 12 18z" /><path d="M22 6a2 2 0 0 0-3.414-1.414l-6 6a2 2 0 0 0 0 2.828l6 6A2 2 0 0 0 22 18z" /></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1" /><rect x="5" y="3" width="5" height="18" rx="1" /></symbol>
+<symbol id="i-fast-forward" viewBox="0 0 24 24"><path d="M12 6a2 2 0 0 1 3.414-1.414l6 6a2 2 0 0 1 0 2.828l-6 6A2 2 0 0 1 12 18z" /><path d="M2 6a2 2 0 0 1 3.414-1.414l6 6a2 2 0 0 1 0 2.828l-6 6A2 2 0 0 1 2 18z" /></symbol>
+<symbol id="i-volume-1" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /><path d="M16 9a5 5 0 0 1 0 6" /></symbol>
+<symbol id="i-volume-2" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /><path d="M16 9a5 5 0 0 1 0 6" /><path d="M19.364 18.364a9 9 0 0 0 0-12.728" /></symbol>
+<symbol id="i-volume-x" viewBox="0 0 24 24"><path d="M11 4.702a.7.7 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.7.7 0 0 0 11 19.298z" /><path d="m16.5 14.5 5-5" /><path d="m16.5 9.5 5 5" /></symbol>
+<symbol id="i-captions" viewBox="0 0 24 24"><rect width="18" height="14" x="3" y="5" rx="2" ry="2" /><path d="M7 15h4m4 0h2M7 11h2m4 0h4" /></symbol>
+<symbol id="i-languages" viewBox="0 0 24 24"><path d="m5 8 6 6" /><path d="m4 14 6-6 2-3" /><path d="M2 5h12" /><path d="M7 2h1" /><path d="m22 22-5-10-5 10" /><path d="M14 18h6" /></symbol>
+<symbol id="i-headphones" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3" /></symbol>
+<symbol id="i-a-arrow-down" viewBox="0 0 24 24"><path d="m14 12 4 4 4-4" /><path d="M18 16V7" /><path d="m2 16 4.039-9.69a.5.5 0 0 1 .923 0L11 16" /><path d="M3.304 13h6.392" /></symbol>
+<symbol id="i-a-arrow-up" viewBox="0 0 24 24"><path d="m14 11 4-4 4 4" /><path d="M18 16V7" /><path d="m2 16 4.039-9.69a.5.5 0 0 1 .923 0L11 16" /><path d="M3.304 13h6.392" /></symbol>
+<symbol id="i-clock-arrow-down" viewBox="0 0 24 24"><path d="M12 6v6l2.422 1.211" /><path d="m18 21-3-3" /><path d="m21 18-3 3v-6" /><path d="M21.83 13.849a10 10 0 1 0-8.565 8.073" /></symbol>
+<symbol id="i-clock-arrow-up" viewBox="0 0 24 24"><path d="M12 6v6l2.229 1.114" /><path d="M18 15v6" /><path d="m21 18-3-3-3 3" /><path d="M21.92 13.265a10 10 0 1 0-8.073 8.565" /></symbol>
+<symbol id="i-skip-forward" viewBox="0 0 24 24"><path d="M21 4v16" /><path d="M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z" /></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></symbol>
+<symbol id="i-maximize" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3" /><path d="M21 8V5a2 2 0 0 0-2-2h-3" /><path d="M3 16v3a2 2 0 0 0 2 2h3" /><path d="M16 21h3a2 2 0 0 0 2-2v-3" /></symbol>
+<symbol id="i-command" viewBox="0 0 24 24"><path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3" /></symbol>
+<symbol id="i-option" viewBox="0 0 24 24"><path d="M14 3h7" /><path d="M3 3h5.28a1 1 0 0 1 .948.684l5.544 16.632a1 1 0 0 0 .949.684H21" /></symbol>
+<symbol id="i-arrow-big-up" viewBox="0 0 24 24"><path d="M9 19a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-6a1 1 0 0 1 1-1h3.293a.707.707 0 0 0 .5-1.207l-7.086-7.086a1 1 0 0 0-1.414 0l-7.086 7.086a.707.707 0 0 0 .5 1.207H8a1 1 0 0 1 1 1z" /></symbol>
+<symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></symbol>
+<symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7" /><path d="M12 19V5" /></symbol>
+<symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></symbol>
+<symbol id="i-mouse-left" viewBox="0 0 24 24"><path d="M12 7.318V10" /><path d="M5 10v5a7 7 0 0 0 14 0V9c0-3.527-2.608-6.515-6-7" /><circle cx="7" cy="4" r="2" /></symbol>
+<symbol id="i-mouse-right" viewBox="0 0 24 24"><path d="M12 7.318V10" /><path d="M19 10v5a7 7 0 0 1-14 0V9c0-3.527 2.608-6.515 6-7" /><circle cx="17" cy="4" r="2" /></symbol>
+<symbol id="i-clapperboard" viewBox="0 0 24 24"><path d="m12.296 3.464 3.02 3.956" /><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z" /><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><path d="m6.18 5.276 3.1 3.899" /></symbol>
+<symbol id="i-keyboard" viewBox="0 0 24 24"><path d="M10 8h.01" /><path d="M12 12h.01" /><path d="M14 8h.01" /><path d="M16 12h.01" /><path d="M18 8h.01" /><path d="M6 8h.01" /><path d="M7 16h10" /><path d="M8 12h.01" /><rect width="20" height="16" x="2" y="4" rx="2" /></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /><circle cx="12" cy="12" r="3" /></symbol>
+<symbol id="i-mouse-pointer" viewBox="0 0 24 24"><path d="M12.79 14.52a3 3 0 0 1 1.73-1.73l4.98-1.92a1 1 0 0 0-.13-1.8l-15-6a1 1 0 0 0-1.3 1.3l6 15a1 1 0 0 0 1.86-.01z" /><path d="M13.47 13.47 21 21" /></symbol>
+<symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" /><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" /><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" /><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" /></symbol>
+<symbol id="i-arrow-down-up" viewBox="0 0 24 24"><path d="m3 16 4 4 4-4" /><path d="M7 20V4" /><path d="m21 8-4-4-4 4" /><path d="M17 4v16" /></symbol>
+<symbol id="i-mouse" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7" /><path d="M12 6v4" /></symbol>
+<symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /><path d="M9 18h6" /><path d="M10 22h4" /></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+<symbol id="i-grid-2x2" viewBox="0 0 24 24"><path d="M12 3v18" /><path d="M3 12h18" /><rect x="3" y="3" width="18" height="18" rx="2" /></symbol>
+</svg>
 <div id="app">
 
   <main id="pad" aria-label="Superficie táctil">
     <div id="hint">
-      <p class="h1">☝️ Deslizá para mover el mouse</p>
+      <p class="h1"><svg class="i" aria-hidden="true"><use href="#i-move"/></svg> Deslizá para mover el mouse</p>
       <ul>
-        <li>☝️ Tocá = clic</li>
-        <li>✌️ Dos dedos = scroll · tocá = clic derecho</li>
-        <li>👆 Tocá y arrastrá enseguida = arrastrar</li>
-        <li>🖐️ Tres dedos = gestos</li>
-        <li>🤏 Pellizco = zoom</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-pointer"/></svg> Tocá = clic</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-chevrons-up-down"/></svg> Dos dedos = scroll · tocá = clic derecho</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-grab"/></svg> Tocá y arrastrá enseguida = arrastrar</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-hand"/></svg> Tres dedos = gestos</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-zoom-in"/></svg> Pellizco = zoom</li>
       </ul>
     </div>
     <div id="flash" aria-hidden="true"></div>
     <div id="banner" hidden>
-      <span>📲 Para verla a pantalla completa: <b>Compartir</b> → <b>Agregar a inicio</b></span>
-      <button id="bannerX" type="button" aria-label="Cerrar aviso">✕</button>
+      <svg class="i" aria-hidden="true"><use href="#i-share"/></svg>
+      <span>Para verla a pantalla completa: <b>Compartir</b> → <b>Agregar a inicio</b></span>
+      <button id="bannerX" type="button" aria-label="Cerrar aviso"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
   </main>
 
   <!-- Todo lo que se usa seguido va abajo, al alcance del pulgar -->
   <section id="media" hidden>
     <div class="grid transport" id="mediaMain">
-      <button class="tile" data-media="prev" aria-label="Anterior"><em>⏪</em><small>Atrás</small></button>
-      <button class="tile big" data-media="playpause" aria-label="Reproducir o pausar"><em>⏯️</em><small>Play / pausa</small></button>
-      <button class="tile" data-media="next" aria-label="Siguiente"><em>⏩</em><small>Adelante</small></button>
-      <button class="tile" data-media="voldown" aria-label="Bajar volumen"><em>🔉</em><small>Vol −</small></button>
-      <button class="tile" data-media="volup" aria-label="Subir volumen"><em>🔊</em><small>Vol +</small></button>
-      <button class="tile" data-media="mute" aria-label="Silenciar"><em>🔇</em><small>Mute</small></button>
+      <button class="tile" data-media="prev" aria-label="Anterior"><em><svg class="i" aria-hidden="true"><use href="#i-rewind"/></svg></em><small>Atrás</small></button>
+      <button class="tile big" data-media="playpause" aria-label="Reproducir o pausar"><em><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><svg class="i" aria-hidden="true"><use href="#i-pause"/></svg></em><small>Play / pausa</small></button>
+      <button class="tile" data-media="next" aria-label="Siguiente"><em><svg class="i" aria-hidden="true"><use href="#i-fast-forward"/></svg></em><small>Adelante</small></button>
+      <button class="tile" data-media="voldown" aria-label="Bajar volumen"><em><svg class="i" aria-hidden="true"><use href="#i-volume-1"/></svg></em><small>Vol −</small></button>
+      <button class="tile" data-media="volup" aria-label="Subir volumen"><em><svg class="i" aria-hidden="true"><use href="#i-volume-2"/></svg></em><small>Vol +</small></button>
+      <button class="tile" data-media="mute" aria-label="Silenciar"><em><svg class="i" aria-hidden="true"><use href="#i-volume-x"/></svg></em><small>Mute</small></button>
     </div>
     <div class="grid quick" id="chips">
-      <button class="tile" data-key="c"><em>💬</em><small>CC</small></button>
-      <button class="tile" data-key="s"><em>📝</em><small>Subtítulos</small></button>
-      <button class="tile" data-key="a"><em>🎧</em><small>Audio</small></button>
-      <button class="tile" data-key="-"><em>🔡</em><small>Tamaño −</small></button>
-      <button class="tile" data-key="="><em>🔠</em><small>Tamaño +</small></button>
-      <button class="tile" data-key="g"><em>⏳</em><small>Retraso −</small></button>
-      <button class="tile" data-key="h"><em>⌛</em><small>Retraso +</small></button>
-      <button class="tile" data-key="n" data-mods="shift"><em>⏭️</em><small>Siguiente</small></button>
-      <button class="tile" data-key="i"><em>ℹ️</em><small>Info</small></button>
-      <button class="tile" data-key="f"><em>🖥️</em><small>Pantalla</small></button>
+      <button class="tile" data-key="c"><em><svg class="i" aria-hidden="true"><use href="#i-captions"/></svg></em><small>CC</small></button>
+      <button class="tile" data-key="s"><em><svg class="i" aria-hidden="true"><use href="#i-languages"/></svg></em><small>Subtítulos</small></button>
+      <button class="tile" data-key="a"><em><svg class="i" aria-hidden="true"><use href="#i-headphones"/></svg></em><small>Audio</small></button>
+      <button class="tile" data-key="-"><em><svg class="i" aria-hidden="true"><use href="#i-a-arrow-down"/></svg></em><small>Tamaño −</small></button>
+      <button class="tile" data-key="="><em><svg class="i" aria-hidden="true"><use href="#i-a-arrow-up"/></svg></em><small>Tamaño +</small></button>
+      <button class="tile" data-key="g"><em><svg class="i" aria-hidden="true"><use href="#i-clock-arrow-down"/></svg></em><small>Retraso −</small></button>
+      <button class="tile" data-key="h"><em><svg class="i" aria-hidden="true"><use href="#i-clock-arrow-up"/></svg></em><small>Retraso +</small></button>
+      <button class="tile" data-key="n" data-mods="shift"><em><svg class="i" aria-hidden="true"><use href="#i-skip-forward"/></svg></em><small>Siguiente</small></button>
+      <button class="tile" data-key="i"><em><svg class="i" aria-hidden="true"><use href="#i-info"/></svg></em><small>Info</small></button>
+      <button class="tile" data-key="f"><em><svg class="i" aria-hidden="true"><use href="#i-maximize"/></svg></em><small>Pantalla</small></button>
     </div>
   </section>
 
   <section id="keys" hidden>
     <button class="key" data-key="escape">Esc</button>
     <button class="key" data-key="tab">Tab</button>
-    <button class="key mod" data-mod="meta" id="modMeta">⌘</button>
+    <button class="key mod" data-mod="meta" id="modMeta" aria-label="Comando"><svg class="i" aria-hidden="true"><use href="#i-command"/></svg></button>
     <button class="key mod" data-mod="ctrl">Ctrl</button>
-    <button class="key mod" data-mod="alt" id="modAlt">⌥</button>
-    <button class="key mod" data-mod="shift">⇧</button>
-    <button class="key rep" data-key="left">←</button>
-    <button class="key rep" data-key="up">↑</button>
-    <button class="key rep" data-key="down">↓</button>
-    <button class="key rep" data-key="right">→</button>
+    <button class="key mod" data-mod="alt" id="modAlt" aria-label="Opción"><svg class="i" aria-hidden="true"><use href="#i-option"/></svg></button>
+    <button class="key mod" data-mod="shift" aria-label="Mayúsculas"><svg class="i" aria-hidden="true"><use href="#i-arrow-big-up"/></svg></button>
+    <button class="key rep" data-key="left" aria-label="Izquierda"><svg class="i" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
+    <button class="key rep" data-key="up" aria-label="Arriba"><svg class="i" aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
+    <button class="key rep" data-key="down" aria-label="Abajo"><svg class="i" aria-hidden="true"><use href="#i-arrow-down"/></svg></button>
+    <button class="key rep" data-key="right" aria-label="Derecha"><svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
   </section>
 
   <footer id="clicks">
-    <button id="clickL" class="cbtn" type="button">👆 Clic</button>
-    <button id="clickR" class="cbtn" type="button">👉 Clic derecho</button>
+    <button id="clickL" class="cbtn" type="button"><svg class="i" aria-hidden="true"><use href="#i-mouse-left"/></svg> Clic</button>
+    <button id="clickR" class="cbtn" type="button"><svg class="i" aria-hidden="true"><use href="#i-mouse-right"/></svg> Clic derecho</button>
   </footer>
 
   <nav id="dock">
     <button id="status" class="chip" type="button" aria-live="polite">
       <i class="dot"></i><span id="statusText">Conectando…</span>
     </button>
-    <button id="btnMedia" class="icon" type="button" aria-label="Multimedia" aria-pressed="false">🎬</button>
-    <button id="btnKb" class="icon" type="button" aria-label="Teclado" aria-pressed="false">⌨️</button>
-    <button id="btnSet" class="icon" type="button" aria-label="Ajustes">⚙️</button>
+    <button id="btnMedia" class="icon" type="button" aria-label="Multimedia" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-clapperboard"/></svg></button>
+    <button id="btnKb" class="icon" type="button" aria-label="Teclado" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-keyboard"/></svg></button>
+    <button id="btnSet" class="icon" type="button" aria-label="Ajustes"><svg class="i" aria-hidden="true"><use href="#i-settings"/></svg></button>
   </nav>
 
   <div id="scrim" hidden></div>
   <section id="sheet" hidden aria-label="Ajustes">
     <div class="grab"></div>
-    <h2>⚙️ Ajustes</h2>
-    <label class="field"><span>🎯 Velocidad del puntero <b id="vSpeed"></b></span><input id="sSpeed" type="range" min="0.6" max="4" step="0.1"></label>
-    <label class="field"><span>📜 Velocidad del scroll <b id="vScroll"></b></span><input id="sScroll" type="range" min="0.3" max="3" step="0.1"></label>
-    <label class="sw"><span>🚀 Aceleración <small>El puntero corre más si deslizás rápido</small></span><input id="cAccel" type="checkbox"><i></i></label>
-    <label class="sw"><span>🧭 Scroll natural <small>El contenido sigue a tus dedos, como en el trackpad</small></span><input id="cNatural" type="checkbox"><i></i></label>
-    <label class="sw"><span>👆 Tocar para hacer clic</span><input id="cTap" type="checkbox"><i></i></label>
-    <label class="sw"><span>🖱️ Mostrar botones de clic</span><input id="cButtons" type="checkbox"><i></i></label>
-    <label class="sw"><span>💡 Mantener la pantalla encendida</span><input id="cWake" type="checkbox"><i></i></label>
+    <h2><svg class="i" aria-hidden="true"><use href="#i-settings"/></svg> Ajustes</h2>
+    <label class="field"><span><span><svg class="i" aria-hidden="true"><use href="#i-mouse-pointer"/></svg> Velocidad del puntero</span> <b id="vSpeed"></b></span><input id="sSpeed" type="range" min="0.6" max="4" step="0.1"></label>
+    <label class="field"><span><span><svg class="i" aria-hidden="true"><use href="#i-chevrons-up-down"/></svg> Velocidad del scroll</span> <b id="vScroll"></b></span><input id="sScroll" type="range" min="0.3" max="3" step="0.1"></label>
+    <label class="sw"><svg class="i" aria-hidden="true"><use href="#i-rocket"/></svg><span>Aceleración <small>El puntero corre más si deslizás rápido</small></span><input id="cAccel" type="checkbox"><i></i></label>
+    <label class="sw"><svg class="i" aria-hidden="true"><use href="#i-arrow-down-up"/></svg><span>Scroll natural <small>El contenido sigue a tus dedos, como en el trackpad</small></span><input id="cNatural" type="checkbox"><i></i></label>
+    <label class="sw"><svg class="i" aria-hidden="true"><use href="#i-pointer"/></svg><span>Tocar para hacer clic</span><input id="cTap" type="checkbox"><i></i></label>
+    <label class="sw"><svg class="i" aria-hidden="true"><use href="#i-mouse"/></svg><span>Mostrar botones de clic</span><input id="cButtons" type="checkbox"><i></i></label>
+    <label class="sw"><svg class="i" aria-hidden="true"><use href="#i-lightbulb"/></svg><span>Mantener la pantalla encendida</span><input id="cWake" type="checkbox"><i></i></label>
     <p id="about" class="about"></p>
-    <button id="sheetClose" class="done" type="button">✔️ Listo</button>
+    <button id="sheetClose" class="done" type="button"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Listo</button>
   </section>
 
   <textarea id="kb" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Entrada de teclado"></textarea>
