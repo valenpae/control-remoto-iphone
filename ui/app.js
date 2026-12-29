@@ -2,6 +2,7 @@
   'use strict';
   const $ = (id) => document.getElementById(id);
   let last = null;
+  let loginError = '';
 
   function render(s) {
     last = s;
@@ -36,9 +37,13 @@
     btn.classList.toggle('primary', u.status === 'available');
     btn.textContent = u.status === 'available' ? 'Actualizar y reiniciar' : u.status === 'error' ? 'Reintentar' : 'Buscar actualizaciones';
     $('login').checked = !!s.login;
+    $('loginText').textContent = s.isMac ? 'Abrir al iniciar la Mac' : 'Abrir al iniciar Windows';
+    $('loginHint').textContent = loginError || (s.isMac
+      ? 'Arranca sin ventana, solo con el ícono de la barra de menú'
+      : 'Arranca sin ventana, solo con el ícono junto al reloj');
     $('log').textContent = (s.logs || []).join('\n');
     $('foot').textContent = s.isMac
-      ? 'Cerrar la ventana no apaga el control: sigue activo desde el Dock y la barra de menú.'
+      ? 'Al cerrar la ventana sigue activo arriba, en la barra de menú. Para cerrarlo del todo: ese ícono → Cerrar del todo.'
       : 'Cerrar la ventana no apaga el control: sigue activo en la bandeja, junto al reloj.';
   }
 
@@ -66,7 +71,10 @@
     else render(await window.api.updateCheck());
   });
   $('btnAccess').addEventListener('click', () => window.api.access());
-  $('login').addEventListener('change', (e) => window.api.login(e.target.checked));
+  $('login').addEventListener('change', async (e) => {
+    loginError = (await window.api.login(e.target.checked)).error;
+    render(await window.api.state());
+  });
 
   $('btnTest').addEventListener('click', async (e) => {
     const btn = e.target;

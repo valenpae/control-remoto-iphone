@@ -39,8 +39,9 @@ Botón de multimedia: reproducir/pausa, anterior/siguiente, volumen, ±10 s, pan
 ## La app de la computadora
 
 - Interruptor grande: enciende o apaga el control remoto.
-- Cerrar la ventana **no** apaga nada: la app sigue en el Dock y en la barra de menú (en Windows, en la bandeja). Desde ahí se enciende, apaga o se vuelve a mostrar la ventana.
-- *Abrir al iniciar sesión*: queda lista sola.
+- Cerrar la ventana **no** apaga nada: la app sigue en la barra de menú (en Windows, en la bandeja). Desde ahí se enciende, apaga o se vuelve a mostrar la ventana.
+- En Mac, ⌘Q también solo la esconde. Se cierra del todo desde el ícono de la barra de menú → *Cerrar del todo* (o al apagar la Mac).
+- *Abrir al iniciar la Mac*: arranca sola, sin ventana. Conserva el último estado del interruptor.
 - *Enlace nuevo*: cambia la clave; los enlaces viejos dejan de funcionar.
 
 ## Seguridad

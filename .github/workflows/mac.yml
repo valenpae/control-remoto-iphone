@@ -83,6 +83,10 @@ jobs:
           ls -la testout
         continue-on-error: true
 
+      - name: Probar inicio con el sistema y cierre a la barra de menú
+        timeout-minutes: 5
+        run: bash tools/test-mac-inicio.sh "$APP" "$PWD/testout/inicio" 2>&1 | tee testout/inicio.txt; exit ${PIPESTATUS[0]}
+
       - uses: actions/upload-artifact@v4
         with:
           name: control-remoto-iphone-mac

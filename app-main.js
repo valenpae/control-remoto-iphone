@@ -1,18 +1,22 @@
 'use strict';
 // App de escritorio "Control Remoto iPhone": ventana mínima para encender/apagar, ver el enlace y el QR.
-// Cerrar la ventana NO apaga el control: la app sigue abierta (Dock / barra de menú / bandeja).
-const { app, BrowserWindow, Tray, Menu, ipcMain, nativeImage, systemPreferences, shell, clipboard } = require('electron');
+// Cerrar la ventana NO apaga el control: la app sigue en la barra de menú (Mac) o la bandeja (Windows).
+// En Mac, ⌘Q y "Salir" del Dock también solo esconden: se cierra del todo únicamente desde el ícono de la barra de menú.
+const { app, BrowserWindow, Tray, Menu, ipcMain, nativeImage, powerMonitor, systemPreferences, shell, clipboard } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const QRCode = require('qrcode');
 const { Remote } = require('./src/core');
 const { Updater, markBootOk } = require('./src/updater');
+const login = require('./src/login');
 
 const isMac = process.platform === 'darwin';
+const startHidden = process.argv.includes('--hidden'); // la abrió el sistema al iniciar sesión
+if (isMac && startHidden) app.dock.hide();
 const asarFix = (p) => p.replace('app.asar' + path.sep, 'app.asar.unpacked' + path.sep);
 
 // ---- Un solo ejemplar ----
-if (!app.requestSingleInstanceLock()) { app.quit(); }
+if (!app.requestSingleInstanceLock()) { app.exit(0); } // exit y no quit: en Mac, quit solo esconde
 
 // ---- Guardado de ajustes ----
 let storeData = {};
@@ -54,7 +58,7 @@ async function buildState() {
     ...s,
     qr: qrData,
     needsAccess: isMac ? !systemPreferences.isTrustedAccessibilityClient(false) : false,
-    login: app.getLoginItemSettings().openAtLogin,
+    login: login.get(),
     isMac,
     version: currentVersion(),
     update: updater ? updater.state() : { status: 'off' },
@@ -90,17 +94,22 @@ function updateTray(s) {
     { label: 'Mostrar ventana', click: showWindow },
     ...(s.update && s.update.status === 'available' ? [{ label: `Actualizar a ${s.update.latest}`, click: doUpdate }] : []),
     { type: 'separator' },
-    { label: 'Salir', click: () => { quitting = true; app.quit(); } },
+    { label: isMac ? 'Cerrar del todo' : 'Salir', click: quitForReal },
   ]);
   tray.setContextMenu(menu);
 }
+
+function quitForReal() { quitting = true; app.quit(); }
 
 async function doUpdate() {
   if (!updater) return;
   if (await updater.install()) {
     await new Promise((r) => setTimeout(r, 600));
     quitting = true;
-    app.relaunch();
+    // Vuelve como estaba: con la ventana a la vista o solo en la barra.
+    const visible = !!win && !win.isDestroyed() && win.isVisible();
+    const args = process.argv.slice(1).filter((a) => a !== '--hidden');
+    app.relaunch({ args: visible ? args : [...args, '--hidden'] });
     app.exit(0);
   }
 }
@@ -121,6 +130,28 @@ function showWindow() {
   win.show();
   win.focus();
   if (isMac) app.dock.show();
+  pushState(); // el enlace puede haber cambiado (p. ej. el WiFi conectó después de iniciar)
+}
+
+function hideWindow() {
+  if (win && !win.isDestroyed()) win.hide();
+  if (isMac) app.dock.hide();
+}
+
+// Menú de la app en Mac: ⌘Q dice lo que hace (esconder), y Edición conserva copiar/pegar.
+function setupMacMenu() {
+  Menu.setApplicationMenu(Menu.buildFromTemplate([
+    { label: app.name, submenu: [
+      { label: 'Ocultar en la barra de menú', accelerator: 'Cmd+Q', click: hideWindow },
+    ] },
+    { label: 'Edición', submenu: [
+      { role: 'cut', label: 'Cortar' }, { role: 'copy', label: 'Copiar' },
+      { role: 'paste', label: 'Pegar' }, { role: 'selectAll', label: 'Seleccionar todo' },
+    ] },
+    { label: 'Ventana', submenu: [
+      { role: 'minimize', label: 'Minimizar' }, { role: 'close', label: 'Cerrar ventana' },
+    ] },
+  ]));
 }
 
 function createWindow() {
@@ -143,12 +174,12 @@ function createWindow() {
   });
   win.removeMenu?.();
   win.loadFile(path.join(__dirname, 'ui', 'index.html'));
-  win.once('ready-to-show', () => { if (!process.argv.includes('--hidden')) win.show(); });
+  win.once('ready-to-show', () => { if (!startHidden) win.show(); });
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   win.webContents.on('will-navigate', (e) => e.preventDefault());
   win.on('close', (e) => {
-    // Cerrar la ventana la esconde; la app sigue en el Dock / bandeja y el control sigue funcionando.
-    if (!quitting) { e.preventDefault(); win.hide(); }
+    // Cerrar la ventana la esconde; la app sigue en la barra de menú / bandeja y el control sigue funcionando.
+    if (!quitting) { e.preventDefault(); hideWindow(); }
   });
   win.webContents.on('did-finish-load', () => { markBootOk(CR.root, CR.base); pushState(); });
 }
@@ -164,8 +195,8 @@ function setupIpc() {
   });
   ipcMain.handle('regen', async () => { await remote.regenerateToken(); return buildState(); });
   ipcMain.handle('login', (_e, on) => {
-    app.setLoginItemSettings({ openAtLogin: !!on, args: ['--hidden'] });
-    return app.getLoginItemSettings().openAtLogin;
+    const error = login.set(!!on);
+    return { on: login.get(), error };
   });
   ipcMain.handle('access', () => {
     if (isMac) {
@@ -174,7 +205,7 @@ function setupIpc() {
     }
   });
   ipcMain.handle('selftest', () => runSelfTest());
-  ipcMain.handle('hide', () => { win?.hide(); });
+  ipcMain.handle('hide', hideWindow);
   ipcMain.handle('update-check', async () => { if (updater) await updater.check(); return buildState(); });
   ipcMain.handle('update-install', async () => { doUpdate(); return buildState(); });
 }
@@ -261,6 +292,8 @@ app.whenReady().then(async () => {
     setInterval(() => { if (updater.s.status !== 'downloading') updater.check(); }, 6 * 3600 * 1000);
   }
 
+  login.refresh();
+  if (isMac) setupMacMenu();
   setupIpc();
   createWindow();
   tray = new Tray(trayImage());
@@ -282,6 +315,7 @@ app.whenReady().then(async () => {
         if (!remote.isOn) await toggle(true);
         await new Promise((r) => setTimeout(r, 500));
         await shot('ventana-1-encendida.png');
+        if (process.env.CR_TEST_LOGIN) fs.writeFileSync(path.join(dir, 'inicio.json'), JSON.stringify({ error: login.set(true), on: login.get() }));
         const res = process.env.CR_TEST_SKIPTEST ? { ok: true, steps: ['omitida'] } : await runSelfTest();
         fs.writeFileSync(path.join(dir, 'autoprueba.json'), JSON.stringify(res, null, 2));
         await shot('ventana-2-autoprueba.png');
@@ -299,8 +333,21 @@ app.whenReady().then(async () => {
   app.on('activate', showWindow); // clic en el Dock
 });
 
-app.on('second-instance', showWindow);
-app.on('before-quit', () => { quitting = true; });
+app.on('second-instance', (_e, argv) => { if (!argv.includes('--hidden')) showWindow(); });
+app.on('before-quit', (e) => {
+  if (isMac && !quitting) { e.preventDefault(); hideWindow(); return; }
+  quitting = true;
+});
+// Apagar, reiniciar o cerrar la sesión de la Mac sí la cierra (si no, frenaría el apagado).
+app.whenReady().then(() => {
+  let undo = null;
+  powerMonitor.on('shutdown', () => {
+    quitting = true;
+    clearTimeout(undo);
+    undo = setTimeout(() => { quitting = false; }, 120000); // por si se cancela el apagado
+  });
+});
+process.on('SIGTERM', quitForReal);
 app.on('will-quit', () => { remote?.stop(true); });
 // Aunque no queden ventanas, la app sigue viva (es el comportamiento buscado).
 app.on('window-all-closed', () => {});

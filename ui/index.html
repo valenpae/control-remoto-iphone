@@ -19,6 +19,13 @@
     </label>
   </section>
 
+  <section class="card" id="loginCard">
+    <label class="opt">
+      <input type="checkbox" id="login">
+      <span><span id="loginText">Abrir al iniciar la computadora</span> <small id="loginHint" aria-live="polite"></small></span>
+    </label>
+  </section>
+
   <section class="card warn" id="access" hidden>
     <p><b>Falta un permiso.</b> Para mover el mouse y escribir, macOS necesita que actives esta app en <b>Accesibilidad</b>.</p>
     <button id="btnAccess" class="btn primary" type="button">Abrir ajustes de Accesibilidad</button>
@@ -43,10 +50,6 @@
   </section>
 
   <section class="card" id="optCard">
-    <label class="opt">
-      <input type="checkbox" id="login">
-      <span>Abrir al iniciar sesión <small id="loginHint">Queda lista sin que tengas que abrirla</small></span>
-    </label>
     <div class="btnrow">
       <button id="btnTest" class="btn" type="button">Probar</button>
       <button id="btnRegen" class="btn" type="button">Enlace nuevo</button>
