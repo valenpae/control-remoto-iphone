@@ -4,7 +4,7 @@
   const TOKEN = new URLSearchParams(location.search).get('t') || '';
 
   // ---------- Ajustes (se guardan en el celular) ----------
-  const DEF = { speed: 1.6, scroll: 1.0, accel: true, natural: true, tap: true, buttons: true, wake: true };
+  const DEF = { speed: 1.6, scroll: 1.0, accel: true, natural: true, tap: true, buttons: true, wake: true, playerVol: true };
   let S = { ...DEF };
   try { S = { ...DEF, ...JSON.parse(localStorage.getItem('cr.settings') || '{}') }; } catch { /* valores por defecto */ }
   const saveSettings = () => { try { localStorage.setItem('cr.settings', JSON.stringify(S)); } catch { /* sin guardar */ } };
@@ -310,8 +310,12 @@
     try { localStorage.setItem('cr.media', open ? '1' : '0'); } catch { /* nada */ }
   });
   try { if (localStorage.getItem('cr.media') === '1') { $('media').hidden = false; btnMedia.setAttribute('aria-pressed', 'true'); } } catch { /* nada */ }
+  // Volumen del reproductor (Stremio, YouTube...): por HDMI la Mac no puede cambiar el del sistema.
+  const PLAYER_VOL = { volup: 'up', voldown: 'down', mute: 'm' };
   const mediaPress = (b) => {
-    if (b.dataset.media) send({ t: 'media', k: b.dataset.media });
+    const pk = S.playerVol && PLAYER_VOL[b.dataset.media];
+    if (pk) send({ t: 'key', k: pk, m: [] });
+    else if (b.dataset.media) send({ t: 'media', k: b.dataset.media });
     else if (b.dataset.key) send({ t: 'key', k: b.dataset.key, m: b.dataset.mods ? b.dataset.mods.split(',') : [] });
   };
   $('media').addEventListener('click', (e) => {
@@ -325,7 +329,7 @@
   for (const b of document.querySelectorAll('#media .rep')) {
     b.addEventListener('pointerdown', () => {
       volStop(); mediaPress(b);
-      volTimer = setTimeout(() => { volInt = setInterval(() => mediaPress(b), 110); }, 380);
+      volTimer = setTimeout(() => { volInt = setInterval(() => mediaPress(b), 160); }, 380);
     });
     for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(ev, volStop);
   }
@@ -476,6 +480,7 @@
     bind('cAccel', 'accel');
     bind('cNatural', 'natural');
     bind('cTap', 'tap');
+    bind('cPlayerVol', 'playerVol');
     bind('cButtons', 'buttons', () => $('clicks').classList.toggle('off', !S.buttons));
     bind('cWake', 'wake', () => { if (S.wake) requestWake(); else releaseWake(); });
     $('clicks').classList.toggle('off', !S.buttons);
