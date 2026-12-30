@@ -276,7 +276,7 @@
   // Evita el zoom/gesto del sistema sobre la superficie.
   for (const ev of ['gesturestart', 'gesturechange', 'gestureend']) pad.addEventListener(ev, (e) => e.preventDefault());
   document.addEventListener('touchmove', (e) => {
-    if (!e.target.closest('#sheet')) e.preventDefault();
+    if (!e.target.closest('#sheet, #media')) e.preventDefault(); // el panel de video se desliza con el celular acostado
   }, { passive: false });
 
   function releaseAll() {
@@ -310,12 +310,34 @@
     try { localStorage.setItem('cr.media', open ? '1' : '0'); } catch { /* nada */ }
   });
   try { if (localStorage.getItem('cr.media') === '1') { $('media').hidden = false; btnMedia.setAttribute('aria-pressed', 'true'); } } catch { /* nada */ }
-  $('media').addEventListener('click', (e) => {
-    const b = e.target.closest('button');
-    if (!b) return;
+  const mediaPress = (b) => {
     if (b.dataset.media) send({ t: 'media', k: b.dataset.media });
     else if (b.dataset.key) send({ t: 'key', k: b.dataset.key, m: b.dataset.mods ? b.dataset.mods.split(',') : [] });
+  };
+  $('media').addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (b && !b.classList.contains('rep')) mediaPress(b);
+    else if (b && e.detail === 0) mediaPress(b); // activado sin tocar (VoiceOver o teclado)
   });
+  // El volumen se repite mientras se mantiene apretado.
+  let volTimer = 0; let volInt = 0;
+  const volStop = () => { clearTimeout(volTimer); clearInterval(volInt); };
+  for (const b of document.querySelectorAll('#media .rep')) {
+    b.addEventListener('pointerdown', () => {
+      volStop(); mediaPress(b);
+      volTimer = setTimeout(() => { volInt = setInterval(() => mediaPress(b), 110); }, 380);
+    });
+    for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(ev, volStop);
+  }
+  window.addEventListener('blur', volStop);
+  document.addEventListener('visibilitychange', volStop);
+  const showSubs = (open) => { $('subs').hidden = !open; $('btnSubs').setAttribute('aria-expanded', String(open)); };
+  $('btnSubs').addEventListener('click', () => {
+    const open = $('subs').hidden;
+    showSubs(open);
+    try { localStorage.setItem('cr.subs', open ? '1' : '0'); } catch { /* nada */ }
+  });
+  try { showSubs(localStorage.getItem('cr.subs') === '1'); } catch { /* nada */ }
 
   // ---------- Teclado ----------
   const kb = $('kb');

@@ -36,8 +36,6 @@
 <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3" /></symbol>
 <symbol id="i-a-arrow-down" viewBox="0 0 24 24"><path d="m14 12 4 4 4-4" /><path d="M18 16V7" /><path d="m2 16 4.039-9.69a.5.5 0 0 1 .923 0L11 16" /><path d="M3.304 13h6.392" /></symbol>
 <symbol id="i-a-arrow-up" viewBox="0 0 24 24"><path d="m14 11 4-4 4 4" /><path d="M18 16V7" /><path d="m2 16 4.039-9.69a.5.5 0 0 1 .923 0L11 16" /><path d="M3.304 13h6.392" /></symbol>
-<symbol id="i-clock-arrow-down" viewBox="0 0 24 24"><path d="M12 6v6l2.422 1.211" /><path d="m18 21-3-3" /><path d="m21 18-3 3v-6" /><path d="M21.83 13.849a10 10 0 1 0-8.565 8.073" /></symbol>
-<symbol id="i-clock-arrow-up" viewBox="0 0 24 24"><path d="M12 6v6l2.229 1.114" /><path d="M18 15v6" /><path d="m21 18-3-3-3 3" /><path d="M21.92 13.265a10 10 0 1 0-8.073 8.565" /></symbol>
 <symbol id="i-skip-forward" viewBox="0 0 24 24"><path d="M21 4v16" /><path d="M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z" /></symbol>
 <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></symbol>
 <symbol id="i-maximize" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3" /><path d="M21 8V5a2 2 0 0 0-2-2h-3" /><path d="M3 16v3a2 2 0 0 0 2 2h3" /><path d="M16 21h3a2 2 0 0 0 2-2v-3" /></symbol>
@@ -61,6 +59,9 @@
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
 <symbol id="i-grid-2x2" viewBox="0 0 24 24"><path d="M12 3v18" /><path d="M3 12h18" /><rect x="3" y="3" width="18" height="18" rx="2" /></symbol>
 <symbol id="i-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="m16 12-4-4-4 4" /><path d="M12 16V8" /></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="M12 5v14" /></symbol>
 </svg>
 <div id="app">
 
@@ -84,26 +85,40 @@
   </main>
 
   <!-- Todo lo que se usa seguido va abajo, al alcance del pulgar -->
-  <section id="media" hidden>
-    <div class="grid transport" id="mediaMain">
-      <button class="tile" data-media="prev" aria-label="Anterior"><em><svg class="i" aria-hidden="true"><use href="#i-rewind"/></svg></em><small>Atrás</small></button>
-      <button class="tile big" data-media="playpause" aria-label="Reproducir o pausar"><em><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><svg class="i" aria-hidden="true"><use href="#i-pause"/></svg></em><small>Play / pausa</small></button>
-      <button class="tile" data-media="next" aria-label="Siguiente"><em><svg class="i" aria-hidden="true"><use href="#i-fast-forward"/></svg></em><small>Adelante</small></button>
-      <button class="tile" data-media="voldown" aria-label="Bajar volumen"><em><svg class="i" aria-hidden="true"><use href="#i-volume-1"/></svg></em><small>Vol −</small></button>
-      <button class="tile" data-media="volup" aria-label="Subir volumen"><em><svg class="i" aria-hidden="true"><use href="#i-volume-2"/></svg></em><small>Vol +</small></button>
-      <button class="tile" data-media="mute" aria-label="Silenciar"><em><svg class="i" aria-hidden="true"><use href="#i-volume-x"/></svg></em><small>Mute</small></button>
+  <section id="media" hidden aria-label="Video">
+    <!-- 1. Lo que se usa todo el tiempo -->
+    <div class="mrow play">
+      <button class="mbtn" data-media="prev" aria-label="Atrasar"><svg class="i" aria-hidden="true"><use href="#i-rewind"/></svg><small>Atrasar</small></button>
+      <button class="mbtn main" data-media="playpause" aria-label="Reproducir o pausar"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><svg class="i" aria-hidden="true"><use href="#i-pause"/></svg></button>
+      <button class="mbtn" data-media="next" aria-label="Adelantar"><svg class="i" aria-hidden="true"><use href="#i-fast-forward"/></svg><small>Adelantar</small></button>
     </div>
-    <div class="grid quick" id="chips">
-      <button class="tile" data-key="c"><em><svg class="i" aria-hidden="true"><use href="#i-captions"/></svg></em><small>CC</small></button>
-      <button class="tile" data-key="s"><em><svg class="i" aria-hidden="true"><use href="#i-languages"/></svg></em><small>Subtítulos</small></button>
-      <button class="tile" data-key="a"><em><svg class="i" aria-hidden="true"><use href="#i-headphones"/></svg></em><small>Audio</small></button>
-      <button class="tile" data-key="-"><em><svg class="i" aria-hidden="true"><use href="#i-a-arrow-down"/></svg></em><small>Tamaño −</small></button>
-      <button class="tile" data-key="="><em><svg class="i" aria-hidden="true"><use href="#i-a-arrow-up"/></svg></em><small>Tamaño +</small></button>
-      <button class="tile" data-key="g"><em><svg class="i" aria-hidden="true"><use href="#i-clock-arrow-down"/></svg></em><small>Retraso −</small></button>
-      <button class="tile" data-key="h"><em><svg class="i" aria-hidden="true"><use href="#i-clock-arrow-up"/></svg></em><small>Retraso +</small></button>
-      <button class="tile" data-key="n" data-mods="shift"><em><svg class="i" aria-hidden="true"><use href="#i-skip-forward"/></svg></em><small>Siguiente</small></button>
-      <button class="tile" data-key="i"><em><svg class="i" aria-hidden="true"><use href="#i-info"/></svg></em><small>Info</small></button>
-      <button class="tile" data-key="f"><em><svg class="i" aria-hidden="true"><use href="#i-maximize"/></svg></em><small>Pantalla</small></button>
+    <!-- 2. Volumen: un solo control -->
+    <div class="mrow vol">
+      <div class="step" role="group" aria-label="Volumen">
+        <button class="rep" data-media="voldown" aria-label="Bajar volumen"><svg class="i" aria-hidden="true"><use href="#i-volume-1"/></svg></button>
+        <span>Volumen</span>
+        <button class="rep" data-media="volup" aria-label="Subir volumen"><svg class="i" aria-hidden="true"><use href="#i-volume-2"/></svg></button>
+      </div>
+      <button class="mute" data-media="mute" aria-label="Silenciar"><svg class="i" aria-hidden="true"><use href="#i-volume-x"/></svg></button>
+    </div>
+    <!-- 3. De vez en cuando: sin caja, más tranquilo -->
+    <div class="mrow more">
+      <button id="btnSubs" class="ghost subs" type="button" aria-expanded="false" aria-controls="subs"><svg class="i" aria-hidden="true"><use href="#i-captions"/></svg><small>Subtítulos <svg class="i" aria-hidden="true"><use href="#i-chevron-down"/></svg></small></button>
+      <button class="ghost" data-key="a"><svg class="i" aria-hidden="true"><use href="#i-headphones"/></svg><small>Audio</small></button>
+      <button class="ghost" data-key="n" data-mods="shift" aria-label="Siguiente episodio"><svg class="i" aria-hidden="true"><use href="#i-skip-forward"/></svg><small>Siguiente</small></button>
+      <button class="ghost" data-key="i"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><small>Info</small></button>
+      <button class="ghost" data-key="f" aria-label="Pantalla completa"><svg class="i" aria-hidden="true"><use href="#i-maximize"/></svg><small>Pantalla</small></button>
+    </div>
+    <!-- 4. Subtítulos: se abre solo cuando hace falta -->
+    <div id="subs" hidden role="group" aria-label="Subtítulos">
+      <button class="sbtn" data-key="c"><svg class="i" aria-hidden="true"><use href="#i-captions"/></svg> Ver / ocultar</button>
+      <button class="sbtn" data-key="s"><svg class="i" aria-hidden="true"><use href="#i-languages"/></svg> Idioma</button>
+      <div class="step" role="group" aria-label="Tamaño de los subtítulos">
+        <button data-key="-" aria-label="Subtítulos más chicos"><svg class="i" aria-hidden="true"><use href="#i-a-arrow-down"/></svg></button><span>Tamaño</span><button data-key="=" aria-label="Subtítulos más grandes"><svg class="i" aria-hidden="true"><use href="#i-a-arrow-up"/></svg></button>
+      </div>
+      <div class="step" role="group" aria-label="Retraso de los subtítulos">
+        <button data-key="g" aria-label="Menos retraso"><svg class="i" aria-hidden="true"><use href="#i-minus"/></svg></button><span>Retraso</span><button data-key="h" aria-label="Más retraso"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button>
+      </div>
     </div>
   </section>
 
