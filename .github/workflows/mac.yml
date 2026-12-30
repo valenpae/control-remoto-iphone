@@ -1,7 +1,11 @@
 name: Mac
 
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: Tipo de Mac
+        default: macos-latest
   push:
     branches: [main]
     tags: ['v*']
@@ -11,7 +15,7 @@ permissions:
 
 jobs:
   mac:
-    runs-on: macos-latest
+    runs-on: ${{ inputs.runner || vars.MAC_RUNNER || 'macos-latest' }} # con MAC_RUNNER se cambia de cola si no hay Macs libres
     steps:
       - uses: actions/checkout@v4
 
