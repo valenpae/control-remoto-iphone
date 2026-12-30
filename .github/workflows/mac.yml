@@ -87,6 +87,21 @@ jobs:
         timeout-minutes: 5
         run: bash tools/test-mac-inicio.sh "$APP" "$PWD/testout/inicio" 2>&1 | tee testout/inicio.txt; exit ${PIPESTATUS[0]}
 
+      - name: Probar "Actualizar y reiniciar" desde las versiones ya publicadas
+        timeout-minutes: 6
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NUEVA="$(node -p "require('./package.json').version")"
+          for V in 1.1.0 1.2.0 1.3.0; do
+            [ "$V" = "$NUEVA" ] && continue
+            mkdir -p "viejas/$V"
+            gh release download "v$V" -p '*.zip' -D "viejas/$V"
+            ditto -x -k "viejas/$V/Control-Remoto-iPhone-Mac.zip" "viejas/$V"
+            echo "== desde $V"
+            node tools/test-actualizar.js out "$NUEVA" "viejas/$V/Control Remoto iPhone.app/Contents/MacOS/Control Remoto iPhone"
+          done
+
       - uses: actions/upload-artifact@v4
         with:
           name: control-remoto-iphone-mac

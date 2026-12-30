@@ -26,6 +26,7 @@ class Updater extends EventEmitter {
     this.current = o.current;
     this.shell = o.shell;
     this.dir = o.dir; // .../updates
+    this.failed = o.failed || '';
     this.url = o.url || `https://api.github.com/repos/${REPO}/releases/latest`;
     this.logFn = o.log || (() => {});
     this.s = { status: 'idle', current: this.current, latest: '', message: '' };
@@ -51,7 +52,10 @@ class Updater extends EventEmitter {
       const latest = String(rel.tag_name || '').replace(/^v/, '');
       const asset = (name) => (rel.assets || []).find((a) => a.name === name);
       if (!latest) throw new Error('respuesta inesperada');
-      if (newer(latest, this.current) && asset('update.zip') && asset('update.json')) {
+      if (latest === this.failed) {
+        this.release = null;
+        this.set({ status: 'error', latest, message: `La versión ${latest} no pudo arrancar en este equipo. Instalala bajando el instalador.` });
+      } else if (newer(latest, this.current) && asset('update.zip') && asset('update.json')) {
         this.release = rel;
         this.set({ status: 'available', latest, message: '' });
       } else {

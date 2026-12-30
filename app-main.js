@@ -5,6 +5,15 @@
 const { app, BrowserWindow, Tray, Menu, ipcMain, nativeImage, powerMonitor, systemPreferences, shell, clipboard } = require('electron');
 const path = require('path');
 const fs = require('fs');
+// Copia actualizada: vive fuera de la app, pero usa las dependencias que quedaron adentro. Va antes de pedirlas.
+// Está acá (y no solo en main.js) porque las apps ya instaladas tienen un main.js que no lo resuelve.
+if (global.__CR && global.__CR.root !== global.__CR.base) {
+  const Module = require('module');
+  const deps = path.join(global.__CR.base, 'node_modules');
+  const lookup = Module._nodeModulePaths;
+  Module._nodeModulePaths = (from) => { const l = lookup.call(Module, from); return l.includes(deps) ? l : l.concat(deps); };
+  if (!module.paths.includes(deps)) module.paths.push(deps); // este archivo ya tenía su lista armada
+}
 const QRCode = require('qrcode');
 const { Remote } = require('./src/core');
 const { Updater, markBootOk } = require('./src/updater');
@@ -40,6 +49,10 @@ function currentVersion() {
     try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'version.json'), 'utf8')).version; } catch { /* usa la incluida */ }
   }
   return app.getVersion();
+}
+// Versión que se bajó pero no pudo arrancar (la anota main.js): no se vuelve a ofrecer, para no quedar en bucle.
+function failedUpdate() {
+  try { return JSON.parse(fs.readFileSync(path.join(updatesDir(), 'fallo.json'), 'utf8')).version; } catch { return ''; }
 }
 let quitting = false;
 let qrFor = '';
@@ -286,7 +299,7 @@ app.whenReady().then(async () => {
 
   // Actualizaciones: solo en la app instalada (o en pruebas con CR_UPDATE_URL).
   if (app.isPackaged || process.env.CR_UPDATE_URL) {
-    updater = new Updater({ current: currentVersion(), shell: CR.shell, dir: updatesDir(), url: process.env.CR_UPDATE_URL, log: (l) => console.log(l) });
+    updater = new Updater({ current: currentVersion(), shell: CR.shell, dir: updatesDir(), failed: failedUpdate(), url: process.env.CR_UPDATE_URL, log: (l) => console.log(l) });
     updater.on('state', pushState);
     setTimeout(() => updater.check(), 8000);
     setInterval(() => { if (updater.s.status !== 'downloading') updater.check(); }, 6 * 3600 * 1000);
