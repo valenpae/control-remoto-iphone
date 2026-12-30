@@ -41,6 +41,8 @@ class Remote extends EventEmitter {
     this.webDir = o.webDir;
     this.backendDir = o.backendDir;
     this.store = o.store;
+    this.version = o.version || '';
+    this.updates = null; // { state, check, install }: lo pone la app; deja actualizar desde el celular
     this.logFn = o.log || (() => {});
     this.basePort = o.port || this.store.get('port', 8787);
     this.kind = o.backendKind || (process.platform === 'darwin' ? 'mac' : process.platform === 'win32' ? 'win' : 'dry');
@@ -69,7 +71,22 @@ class Remote extends EventEmitter {
   }
 
   hello() {
-    return { os: this.kind === 'mac' ? 'mac' : 'win', name: this.hostLabel, v: 1 };
+    return { os: this.kind === 'mac' ? 'mac' : 'win', name: this.hostLabel, v: 1, version: this.version, update: this.updateInfo() };
+  }
+
+  updateInfo() {
+    const u = this.updates && this.updates.state();
+    return u ? { status: u.status, latest: u.latest, message: u.message } : null;
+  }
+
+  /** Avisa al celular cómo va la actualización. */
+  pushUpdate() { this.server?.push({ t: 'update', update: this.updateInfo() }); }
+
+  onPhone(m, reply) {
+    if (m.t !== 'update') return this.router.handle(m, reply);
+    if (!this.updates) return;
+    if (m.a === 'install') this.updates.install();
+    else if (m.a === 'check') this.updates.check();
   }
 
   async start() {
@@ -88,7 +105,7 @@ class Remote extends EventEmitter {
         token: this.token,
         port: this.basePort,
         hello: () => this.hello(),
-        onMessage: (m, reply) => this.router.handle(m, reply),
+        onMessage: (m, reply) => this.onPhone(m, reply),
       });
       this.server.on('clients', (info) => {
         this.client = info;

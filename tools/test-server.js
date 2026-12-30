@@ -20,8 +20,11 @@ const check = (name, ok, extra) => { console.log((ok ? 'OK   ' : 'FALLA') + ' ' 
   const r = new Remote({
     webDir: path.join(__dirname, '..', 'web'),
     backendDir: path.join(__dirname, '..', 'backend'),
-    store, port: 18787, backendKind: real ? 'win' : 'dry', log: () => {},
+    store, port: 18787, version: '1.0.0', backendKind: real ? 'win' : 'dry', log: () => {},
   });
+  const asked = [];
+  let upd = { status: 'available', latest: '9.9.9', message: '' };
+  r.updates = { state: () => upd, check: () => asked.push('check'), install: () => asked.push('install') };
   await r.start();
   const base = `http://127.0.0.1:${r.port}`;
   const t = r.token;
@@ -75,6 +78,16 @@ const check = (name, ok, extra) => { console.log((ok ? 'OK   ' : 'FALLA') + ' ' 
     check('Órdenes traducidas exactamente', JSON.stringify(d) === JSON.stringify(want), JSON.stringify(d));
     check('Nada peligroso llegó al motor', !d.some((l) => /rm|hack|evil/.test(l)));
   }
+
+  // Actualizar desde el celular
+  check('El saludo trae versión y actualización', hello.version === '1.0.0' && hello.update.status === 'available' && hello.update.latest === '9.9.9');
+  const pushed = new Promise((res) => ws.on('message', (d) => { const m = JSON.parse(d); if (m.t === 'update') res(m.update.status); }));
+  for (const a of ['check', 'install', 'otra']) ws.send(JSON.stringify({ t: 'update', a }));
+  upd = { status: 'downloading', latest: '9.9.9', message: '' };
+  r.pushUpdate();
+  check('El celular recibe el avance', (await pushed) === 'downloading');
+  await sleep(200);
+  check('El celular pide buscar e instalar, y nada más', asked.join() === 'check,install', asked.join());
 
   // Segundo celular reemplaza al primero
   const ws2 = new WebSocket(`ws://127.0.0.1:${r.port}/ws?t=${t}`);

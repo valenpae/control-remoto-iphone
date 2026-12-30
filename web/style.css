@@ -133,6 +133,13 @@ input[type=range] { width: 100%; height: 32px; accent-color: var(--accent); }
 .sw i::after { content: ""; position: absolute; left: 3px; top: 3px; width: 26px; height: 26px; border-radius: 50%; background: #fff; transition: transform .15s; }
 .sw input:checked + i { background: var(--accent); }
 .sw input:checked + i::after { transform: translateX(20px); }
+.upd { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 0; border-top: 1px solid var(--line); }
+.upd[hidden] { display: none; }
+.upd > span { flex: 1; }
+.upd small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+.upd button { flex: none; min-height: 44px; padding: 0 16px; border-radius: 14px; background: var(--surface2); border: 1px solid var(--line); font-weight: 600; font-size: 15px; }
+.upd button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.upd button:disabled { opacity: .5; }
 .about { color: var(--muted); font-size: 13px; margin: 12px 0; }
 .done { width: 100%; min-height: 52px; border-radius: 16px; background: var(--accent); color: #fff; font-weight: 600; }
 

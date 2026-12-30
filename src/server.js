@@ -155,6 +155,12 @@ class RemoteServer extends EventEmitter {
     ws.on('error', () => {});
   }
 
+  /** Manda un aviso al celular conectado (si hay uno). */
+  push(o) {
+    const ws = this.client && this.client.ws;
+    if (ws && ws.readyState === 1) ws.send(JSON.stringify(o));
+  }
+
   clientInfo() {
     return this.client ? { connected: true, device: this.client.device, since: this.client.since } : { connected: false };
   }

@@ -12,9 +12,17 @@ fs.writeFileSync(logFile, '');
 const r = new Remote({
   webDir: path.join(__dirname, '..', 'web'),
   backendDir: path.join(__dirname, '..', 'backend'),
-  store, port: 18800, backendKind: 'dry', log: (s) => console.log(s),
+  store, port: 18800, version: '1.4.0', backendKind: 'dry', log: (s) => console.log(s),
 });
-const origSend = null;
+// Actualización simulada: buscar → disponible → descarga → reinicio con la versión nueva.
+let upd = { status: 'uptodate', latest: '', message: '' };
+const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
+const set = (status, latest = '1.5.0') => { upd = { status, latest, message: '' }; r.pushUpdate(); };
+r.updates = {
+  state: () => upd,
+  check: async () => { set('checking'); await wait(500); set('available'); },
+  install: async () => { set('downloading'); await wait(500); set('ready'); await wait(500); await r.stop(true); r.version = '1.5.0'; upd.status = 'uptodate'; await r.start(); },
+};
 r.start().then(() => {
   const b = r.backend;
   const send = b.send.bind(b);

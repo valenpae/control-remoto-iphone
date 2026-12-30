@@ -52,8 +52,10 @@
       let m;
       try { m = JSON.parse(e.data); } catch { return; }
       if (m.t === 'hello') {
-        host = m; retries = 0; setStatus('open'); applyHost();
-      }
+        // La computadora se actualizó mientras esta página seguía abierta: se recarga para quedar en la misma versión.
+        if (host.version && m.version && host.version !== m.version) { location.reload(); return; }
+        host = m; retries = 0; setStatus('open'); applyHost(); showUpdate(m.update);
+      } else if (m.t === 'update') showUpdate(m.update);
     };
     sock.onclose = () => {
       if (ws === sock) ws = null;
@@ -407,6 +409,28 @@
     if (!mac) $('modAlt').textContent = 'Alt';
     $('about').textContent = `Controlando: ${host.name || 'esta computadora'} (${mac ? 'Mac' : 'Windows'}).`;
   }
+
+  // ---------- Actualizaciones ----------
+  // Esta página la entrega la computadora: actualizar esa app actualiza las dos cosas.
+  let upd = null;
+  function showUpdate(u) {
+    upd = u || null;
+    $('upd').hidden = !upd;
+    if (!upd) return;
+    const pc = host.os === 'mac' ? 'la Mac' : 'la PC';
+    const available = upd.status === 'available';
+    $('updTitle').textContent = 'Versión ' + (host.version || '');
+    $('updMsg').textContent = {
+      idle: 'Se actualiza junto con ' + pc, checking: 'Buscando…', uptodate: 'Está al día. Se actualiza junto con ' + pc,
+      available: `Hay una nueva: ${upd.latest}. Se actualizan el celular y ${pc}`, downloading: 'Descargando…',
+      ready: 'Reiniciando. Vuelve sola en unos segundos', error: upd.message, 'needs-install': upd.message,
+    }[upd.status] || '';
+    const b = $('btnUpd');
+    b.textContent = available ? 'Actualizar' : upd.status === 'error' ? 'Reintentar' : 'Buscar';
+    b.classList.toggle('primary', available);
+    b.disabled = ['checking', 'downloading', 'ready'].includes(upd.status);
+  }
+  $('btnUpd').addEventListener('click', () => send({ t: 'update', a: upd && upd.status === 'available' ? 'install' : 'check' }));
 
   // ---------- Ajustes ----------
   const sheet = $('sheet'); const scrim = $('scrim');

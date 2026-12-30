@@ -60,6 +60,7 @@
 <symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /><path d="M9 18h6" /><path d="M10 22h4" /></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
 <symbol id="i-grid-2x2" viewBox="0 0 24 24"><path d="M12 3v18" /><path d="M3 12h18" /><rect x="3" y="3" width="18" height="18" rx="2" /></symbol>
+<symbol id="i-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="m16 12-4-4-4 4" /><path d="M12 16V8" /></symbol>
 </svg>
 <div id="app">
 
@@ -144,6 +145,11 @@
     <label class="sw"><svg class="i" aria-hidden="true"><use href="#i-pointer"/></svg><span>Tocar para hacer clic</span><input id="cTap" type="checkbox"><i></i></label>
     <label class="sw"><svg class="i" aria-hidden="true"><use href="#i-mouse"/></svg><span>Mostrar botones de clic</span><input id="cButtons" type="checkbox"><i></i></label>
     <label class="sw"><svg class="i" aria-hidden="true"><use href="#i-lightbulb"/></svg><span>Mantener la pantalla encendida</span><input id="cWake" type="checkbox"><i></i></label>
+    <div id="upd" class="upd" hidden>
+      <svg class="i" aria-hidden="true"><use href="#i-circle-arrow-up"/></svg>
+      <span><span id="updTitle">Versión</span> <small id="updMsg" aria-live="polite"></small></span>
+      <button id="btnUpd" type="button">Buscar</button>
+    </div>
     <p id="about" class="about"></p>
     <button id="sheetClose" class="done" type="button"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Listo</button>
   </section>

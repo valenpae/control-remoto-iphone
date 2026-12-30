@@ -293,6 +293,7 @@ app.whenReady().then(async () => {
     webDir: path.join(base, 'web'),
     backendDir: asarFix(path.join(base, 'backend')),
     store,
+    version: currentVersion(),
     log: (l) => console.log(l),
   });
   remote.on('state', pushState);
@@ -300,7 +301,8 @@ app.whenReady().then(async () => {
   // Actualizaciones: solo en la app instalada (o en pruebas con CR_UPDATE_URL).
   if (app.isPackaged || process.env.CR_UPDATE_URL) {
     updater = new Updater({ current: currentVersion(), shell: CR.shell, dir: updatesDir(), failed: failedUpdate(), url: process.env.CR_UPDATE_URL, log: (l) => console.log(l) });
-    updater.on('state', pushState);
+    updater.on('state', () => { pushState(); remote.pushUpdate(); });
+    remote.updates = { state: () => updater.state(), check: () => updater.check(), install: doUpdate };
     setTimeout(() => updater.check(), 8000);
     setInterval(() => { if (updater.s.status !== 'downloading') updater.check(); }, 6 * 3600 * 1000);
   }
